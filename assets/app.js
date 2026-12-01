@@ -59,7 +59,7 @@
       bs.textContent = sub || (shortName + ' Library Portal');
     }
     var fs = $('#footer-school'); if (fs) fs.textContent = 'إدارة ' + school;
-    var ao = $('#about-official'); if (ao) ao.textContent = 'إدارة ' + school;
+    var ao = $('#about-official'); if (ao) ao.hidden = true;
     var days = (d.school && d.school.libraryDays) || '';
     if (days) {
       $('#hero-days').textContent = 'أمين المكتبة موجود يومي ' + days + ' — تُجهَّز الكتب المحجوزة للاستلام في هذين اليومين';
@@ -407,16 +407,14 @@
     var items = [
       ['اسم المدرسة', s.name],
       ['مدير المدرسة', s.principal],
-      ['وكلاء المدرسة', deputies.join('\n')],
-      ['الإدارة التعليمية', s.educationalAdmin],
-      ['المحافظة', s.governorate],
       ['أمين المكتبة', d.librarian && d.librarian.name],
+      ['وكلاء المدرسة', deputies.join('\n')],
       ['موعد المكتبة', s.libraryDays ? 'يومي ' + s.libraryDays : '']
     ].filter(function (x) { return x[1]; });
     var grid = $('#about-grid');
     grid.innerHTML = '';
     items.forEach(function (x) {
-      var it = el('div', 'about-item');
+      var it = el('div', 'about-item' + ((x[0] === 'اسم المدرسة' || x[0] === 'وكلاء المدرسة' || x[0] === 'موعد المكتبة') ? ' wide' : ''));
       it.appendChild(el('div', 'about-label', esc(x[0])));
       it.appendChild(el('div', 'about-value', esc(x[1])));
       grid.appendChild(it);
