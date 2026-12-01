@@ -823,3 +823,13 @@ main > .tiles-wrap .tile-ico img { width: 34px; height: 34px; }
   .hh-title h1 { padding-inline: 72px 72px; }
   .home .nav-toggle { top: 12px !important; left: 8px !important; }
 }
+/* v24 booking popup + results-only catalog */
+#catalog .search-box { display: none; }
+#catalog[hidden] { display: none !important; }
+main > #reserve { display: none; position: fixed; inset: 0; z-index: 300; background: rgba(9,31,82,.6); overflow-y: auto; padding: 14px 10px; grid-column: auto; }
+main > #reserve.open { display: block; }
+#reserve .container { position: relative; max-width: 560px; margin: 4vh auto; padding: 0; background: #fff; border-radius: 20px; box-shadow: 0 24px 60px rgba(0,0,0,.35); padding: 18px 14px 14px; }
+#reserve .section-head { margin-bottom: 10px; } #reserve .section-head h2 { font-size: 21px; } #reserve .section-head p { font-size: 13px; }
+#reserve .reserve-form.card, #reserve .reserve-done.card { box-shadow: none; border: 0; padding: 4px 4px 0; }
+.res-close { position: absolute; top: 8px; inset-inline-start: 10px; width: 34px; height: 34px; border-radius: 50%; border: 0; background: #eef2f8; color: #0e2f70; font-size: 16px; cursor: pointer; z-index: 2; }
+body.modal-open { overflow: hidden; }

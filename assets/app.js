@@ -179,6 +179,8 @@
   }
   function renderCatalog() {
     var grid = $('#books-grid');
+    var secC = $('#catalog');
+    if (secC) secC.hidden = !(state.query || state.books.length || state.forced);
     var list = state.books.filter(matches);
     grid.innerHTML = '';
     var empty = $('#catalog-empty');
@@ -210,7 +212,7 @@
       var btn = el('button', 'btn btn-outline', 'احجز هذا الكتاب');
       btn.addEventListener('click', function () {
         prefillReserve(b.title);
-        document.getElementById('reserve').scrollIntoView({ behavior: 'smooth' });
+        openReserve();
       });
       body.appendChild(btn);
       card.appendChild(body);
@@ -465,11 +467,30 @@
       if (empty) empty.hidden = last.length > 0;
     }
   }
+  /* ---------- booking popup + catalog reveal ---------- */
+  var resSec = $('#reserve');
+  function openReserve() { resSec.classList.add('open'); document.body.classList.add('modal-open'); var i = $('#reserve-book-input'); if (i && !i.value) { try { i.focus({ preventScroll: true }); } catch (e) {} } }
+  function closeReserve() { resSec.classList.remove('open'); document.body.classList.remove('modal-open'); }
+  (function () {
+    var cb = el('button', 'res-close', '✕'); cb.type = 'button'; cb.setAttribute('aria-label', 'إغلاق');
+    cb.addEventListener('click', closeReserve);
+    var box = resSec.querySelector('.container'); box.insertBefore(cb, box.firstChild);
+    resSec.addEventListener('click', function (e) { if (e.target === resSec) closeReserve(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeReserve(); });
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href="#reserve"]');
+      if (a) { e.preventDefault(); openReserve(); return; }
+      var c = e.target.closest && e.target.closest('a[href="#catalog"]');
+      if (c) { state.forced = true; renderCatalog(); }
+    });
+  })();
   var hs = $('#hh-search');
   if (hs) hs.addEventListener('submit', function (e) {
     e.preventDefault();
     var q = $('#hh-q').value; var cs = $('#catalog-search');
-    if (cs) { cs.value = q; state.query = q; renderCatalog(); }
+    state.forced = true;
+    if (cs) { cs.value = q; state.query = q; }
+    renderCatalog();
     document.getElementById('catalog').scrollIntoView({ behavior: 'smooth' });
   });
 
