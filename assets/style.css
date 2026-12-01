@@ -636,3 +636,36 @@ body.home { background: #f3f6fb; }
 .pv-badge { position: sticky; top: 0; z-index: 9999; background: #b91c1c; color: #fff; text-align: center; font-weight: 800; font-size: 13px; padding: 5px 10px; }
 .pv-note { background: #fef3c7; border: 1px solid #f59e0b; color: #78350f; border-radius: 10px; padding: 8px 12px; font-weight: 700; margin-bottom: 10px; }
 .pv-off { opacity: .55; cursor: not-allowed; }
+/* v13 mobile audit: strict rhythm, nothing overlaps or clips */
+@media (max-width: 640px) {
+  .hh-copy { padding: 24px 18px 84px; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+  .hh-copy p { margin: 0; text-align: center; width: 100%; max-width: 100%; }
+  .hh-l1 { font-size: clamp(26px, 8vw, 32px); line-height: 1.4; }
+  .hh-l2 { font-size: clamp(21px, 6.4vw, 26px); line-height: 1.5; padding: 0 2px; text-wrap: balance; overflow-wrap: anywhere; }
+  .hh-l3 { font-size: clamp(15px, 4.4vw, 18px); line-height: 1.5; margin-top: 4px; gap: 8px; }
+  .hh-l3 i { width: 22px; flex: none; }
+  .hh-search { left: 14px; width: calc(100% - 28px); height: 48px; }
+  .hh-search input { font-size: 14px; padding: 0 14px; }
+  .tiles { gap: 10px; }
+  .tile { display: grid; grid-template-rows: 52px auto auto; justify-items: center; align-content: center; row-gap: 6px; min-height: 0; padding: 14px 6px 14px; overflow: hidden; }
+  .tile-ico { height: 52px; width: 52px; display: grid; place-items: center; }
+  .tile-ico img { width: 52px; height: 52px; object-fit: contain; }
+  .tile strong { margin: 0; font-size: 15px; line-height: 1.35; text-align: center; }
+  .tile small { font-size: 11.5px; line-height: 1.4; text-align: center; opacity: .95; }
+}
+@media (max-width: 640px) {
+  .tb-in { gap: 6px; }
+  .tb-links, .tb-links a, .tb-date { white-space: nowrap; }
+  .tb-links { gap: 7px; font-size: 12px; } .tb-links i { height: 12px; }
+  .tb-date { font-size: 11.5px; gap: 4px; } .tb-date svg { display: none; }
+  .panel-h { flex-wrap: nowrap; gap: 8px; padding-inline: 12px; }
+  .panel-h h2 { font-size: 15.5px; white-space: nowrap; flex: 1; min-width: 0; line-height: 1.3; }
+  .ph-ico svg { width: 22px; height: 22px; }
+  .ph-more { font-size: 11.5px; padding: 3px 9px; }
+  .svc p { font-size: 14.5px; line-height: 1.6; }
+}
+@media (max-width: 380px) { .panel-h h2 { font-size: 14.5px; } .tb-links { font-size: 11.5px; gap: 5px; } }
+/* v13 imagery */
+.hh-hero picture { display: contents; }
+.tile-ico img { filter: drop-shadow(0 4px 6px rgba(0,0,0,.3)) drop-shadow(0 0 12px rgba(255,255,255,.25)); }
+@media (max-width: 640px) { .hh-img { height: 150px; object-fit: cover; object-position: 38% 55%; } .tile-ico, .tile-ico img { width: 58px; height: 58px; } .tile { grid-template-rows: 58px auto auto; } }
