@@ -311,7 +311,7 @@ html.wl-open,html.wl-open body{overflow:hidden!important}
   <span class="phb__glow" aria-hidden="true"></span>
   <span class="phb__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M10 8.4l6 3.6-6 3.6z" fill="currentColor" stroke="none"/></svg></span>
   <span class="phb__txt"><b class="phb__t" data-pb="t">إنتاج المكتبة</b><i class="phb__s" data-pb="s">أغاني وكليبات من إنتاج مكتبتنا</i></span>
-  <span class="phb__cta"><span data-pb="c">شوف الكل</span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></span>
+  <span class="phb__cta"><span data-pb="c">شوف الكليبات</span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></span>
 </a>
 <section class="prod-home" id="productions" aria-labelledby="prod-home-h">
   <div class="prod-wrap">
@@ -319,7 +319,6 @@ html.wl-open,html.wl-open body{overflow:hidden!important}
       <h2 class="prod-home-h" id="prod-home-h" data-pb="h">إنتاج المكتبة</h2>
       <a class="prod-more" href="https://selim306306.github.io/mols-preview/production.html"><span data-pb="all">شوف الكل</span><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
     </div>
-    <p class="prod-home-sub" data-pb="sub">أغاني وكليبات من إنتاج المكتبة</p>
     <div class="prod-grid" id="prod-home-grid"></div>
   </div>
 </section>
@@ -1101,11 +1100,11 @@ html.wl-open,html.wl-open body{overflow:hidden!important}
     {id:'VasicFgnBwQ',ar:'مكة مدرستنا',en:'Makkah, Our School',fr:'La Mecque, notre \u00e9cole',de:'Mekka, unsere Schule',es:'La Meca, nuestra escuela',kind:'song'}
   ];
   var L={
-    ar:{t:'إنتاج المكتبة',s:'أغاني وكليبات من إنتاج مكتبتنا',c:'شوف الكل',h:'إنتاج المكتبة',sub:'أغاني وكليبات من إنتاج المكتبة',all:'شوف الكل',song:'أغنية',film:'فيلم قصير',play:'تشغيل',nav:'إنتاج المكتبة'},
-    en:{t:'Library Productions',s:'Songs and clips made by our library',c:'See all',h:'Library Productions',sub:'Songs and clips produced by the library',all:'See all',song:'Song',film:'Short film',play:'Play',nav:'Library Productions'},
-    fr:{t:'Productions de la bibliothèque',s:'Chansons et clips r\u00e9alis\u00e9s par notre bibliothèque',c:'Voir tout',h:'Productions de la bibliothèque',sub:'Chansons et clips produits par la bibliothèque',all:'Voir tout',song:'Chanson',film:'Court m\u00e9trage',play:'Lire',nav:'Productions de la bibliothèque'},
-    de:{t:'Produktionen der Bibliothek',s:'Lieder und Clips aus unserer Bibliothek',c:'Alle ansehen',h:'Produktionen der Bibliothek',sub:'Lieder und Clips der Bibliothek',all:'Alle ansehen',song:'Lied',film:'Kurzfilm',play:'Abspielen',nav:'Produktionen der Bibliothek'},
-    es:{t:'Producciones de la biblioteca',s:'Canciones y v\u00eddeos creados por nuestra biblioteca',c:'Ver todo',h:'Producciones de la biblioteca',sub:'Canciones y v\u00eddeos de la biblioteca',all:'Ver todo',song:'Canci\u00f3n',film:'Cortometraje',play:'Reproducir',nav:'Producciones de la biblioteca'}
+    ar:{t:'إنتاج المكتبة',s:'أغاني وكليبات من إنتاج مكتبتنا',c:'شوف الكليبات',h:'إنتاج المكتبة',sub:'أغاني وكليبات من إنتاج المكتبة',all:'شوف الكل',song:'أغنية',film:'فيلم قصير',play:'تشغيل',nav:'إنتاج المكتبة'},
+    en:{t:'Library Productions',s:'Songs and clips made by our library',c:'Watch the clips',h:'Library Productions',sub:'Songs and clips produced by the library',all:'See all',song:'Song',film:'Short film',play:'Play',nav:'Library Productions'},
+    fr:{t:'Productions de la bibliothèque',s:'Chansons et clips r\u00e9alis\u00e9s par notre bibliothèque',c:'Voir les clips',h:'Productions de la bibliothèque',sub:'Chansons et clips produits par la bibliothèque',all:'Voir tout',song:'Chanson',film:'Court m\u00e9trage',play:'Lire',nav:'Productions de la bibliothèque'},
+    de:{t:'Produktionen der Bibliothek',s:'Lieder und Clips aus unserer Bibliothek',c:'Clips ansehen',h:'Produktionen der Bibliothek',sub:'Lieder und Clips der Bibliothek',all:'Alle ansehen',song:'Lied',film:'Kurzfilm',play:'Abspielen',nav:'Produktionen der Bibliothek'},
+    es:{t:'Producciones de la biblioteca',s:'Canciones y v\u00eddeos creados por nuestra biblioteca',c:'Ver los vídeos',h:'Producciones de la biblioteca',sub:'Canciones y v\u00eddeos de la biblioteca',all:'Ver todo',song:'Canci\u00f3n',film:'Cortometraje',play:'Reproducir',nav:'Producciones de la biblioteca'}
   };
   function lang(){ try{ var v=sessionStorage.getItem('mols.lang'); if(v&&L[v]) return v; }catch(e){} var d=(document.documentElement.getAttribute('lang')||'ar').slice(0,2); return L[d]?d:'ar'; }
   function esc(t){ return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
