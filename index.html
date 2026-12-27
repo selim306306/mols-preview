@@ -204,6 +204,53 @@ html.wl-open,html.wl-open body{overflow:hidden!important}
 @media(min-width:900px){.prod-home{padding-bottom:58px}}
 
 </style>
+
+<style id="mm-css">
+.hh-king{cursor:pointer;transition:transform .35s ease,filter .35s ease}
+.hh-king-wrap:hover .hh-king,.hh-king-wrap:focus-within .hh-king{transform:translateY(-6px) scale(1.02);filter:drop-shadow(0 18px 30px rgba(0,0,0,.35))}
+.hh-king:focus-visible{outline:3px solid #f3d77f;outline-offset:6px;border-radius:14px}
+.hh-king-info{position:absolute;inset-inline-start:6%;bottom:8%;z-index:7;width:42px;height:42px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;font:800 20px/1 "Cairo",system-ui,sans-serif;color:#0b1e46;
+  background:linear-gradient(180deg,#f7e6a8,#d9a52c);box-shadow:0 8px 18px rgba(0,0,0,.35),inset 0 0 0 2px rgba(255,255,255,.5);
+  animation:mmpulse 2.4s ease-in-out infinite;pointer-events:none}
+@keyframes mmpulse{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-5px) scale(1.07)}}
+@media(max-width:719px){.hh-king-info{inset-inline-start:auto;inset-inline-end:6%;bottom:6%;width:38px;height:38px;font-size:18px}}
+
+.mm-modal{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:18px}
+.mm-modal[hidden]{display:none}
+.mm-modal__scrim{position:absolute;inset:0;background:rgba(6,16,38,.72);backdrop-filter:blur(3px)}
+.mm-modal__panel{position:relative;z-index:1;display:flex;gap:22px;width:min(780px,100%);max-height:88vh;overflow:auto;
+  background:#fff;border-radius:20px;box-shadow:0 30px 80px rgba(0,0,0,.45);padding:22px;
+  font-family:"Cairo",system-ui,-apple-system,"Segoe UI",sans-serif;color:#12233f}
+.mm-modal__x{position:absolute;top:10px;inset-inline-end:10px;z-index:2;width:40px;height:40px;border:0;border-radius:50%;
+  background:#0b1e46;color:#fff;font:700 22px/1 system-ui;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.mm-modal__x:hover{background:#16295a}
+.mm-modal__media{flex:0 0 230px;align-self:flex-start}
+.mm-modal__media img{display:block;width:100%;height:auto;border-radius:16px;background:#0b1e46}
+.mm-modal__body{flex:1 1 auto;min-width:0}
+.mm-modal__kicker{margin:0 0 4px;font-size:12.5px;font-weight:700;letter-spacing:.06em;color:#a9822a;text-transform:uppercase}
+.mm-modal__name{margin:0 0 2px;font-size:26px;line-height:1.25;color:#0b1e46}
+.mm-modal__role{margin:0 0 14px;font-size:15px;font-weight:600;color:#4a5a78}
+.mm-modal__facts{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 14px}
+.mm-modal__facts>div{flex:1 1 180px;background:#f5f7fc;border-radius:12px;padding:9px 12px}
+.mm-modal__facts dt{font-size:12px;font-weight:700;color:#7c8aa6;margin:0 0 2px}
+.mm-modal__facts dd{margin:0;font-size:14.5px;font-weight:700;color:#12233f}
+.mm-modal__bio{margin:0 0 14px;font-size:15.5px;line-height:1.9;color:#23324b}
+.mm-modal__h3{margin:0 0 8px;font-size:15px;font-weight:800;color:#0b1e46}
+.mm-modal__works{margin:0 0 14px;padding:0;list-style:none;display:grid;gap:7px}
+.mm-modal__works li{font-size:14.5px;line-height:1.7;color:#23324b;background:#fbf8ee;border-inline-start:3px solid #d9a52c;border-radius:8px;padding:7px 11px}
+.mm-modal__src{margin:0;font-size:12.5px;color:#6b7890}
+.mm-modal__src a{color:#0b4bd8;text-decoration:none;border-bottom:1px solid rgba(11,75,216,.3)}
+@media(max-width:719px){
+  .mm-modal{padding:0;align-items:flex-end}
+  .mm-modal__panel{flex-direction:column;gap:14px;width:100%;max-height:92vh;border-radius:20px 20px 0 0;padding:16px 16px 22px}
+  .mm-modal__media{flex:none;width:100%}
+  .mm-modal__media img{width:100%;max-height:230px;object-fit:cover;object-position:top center;border-radius:14px}
+  .mm-modal__name{font-size:22px}
+  .mm-modal__bio{font-size:15px;line-height:1.85}
+  .mm-modal__facts>div{flex:1 1 100%}
+}
+</style>
 </head>
 <body class="home">
 
@@ -1143,6 +1190,88 @@ html.wl-open,html.wl-open body{overflow:hidden!important}
   document.addEventListener('mols:lang',apply);
   new MutationObserver(apply).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',apply); else apply();
+})();
+</script>
+
+<div class="mm-modal" id="mm-modal" hidden role="dialog" aria-modal="true" aria-labelledby="mm-name">
+  <div class="mm-modal__scrim" data-mm-close></div>
+  <div class="mm-modal__panel">
+    <button class="mm-modal__x" type="button" data-mm-close aria-label="إغلاق">&times;</button>
+    <div class="mm-modal__media">
+      <img src="assets/img/hero-mounir.webp" alt="محمد منير" width="1200" height="1200" loading="lazy" decoding="async">
+    </div>
+    <div class="mm-modal__body">
+      <p class="mm-modal__kicker" data-mm="kicker"></p>
+      <h2 class="mm-modal__name" id="mm-name" data-mm="name"></h2>
+      <p class="mm-modal__role" data-mm="role"></p>
+      <dl class="mm-modal__facts">
+        <div><dt data-mm="bornL"></dt><dd data-mm="bornV"></dd></div>
+        <div><dt data-mm="diedL"></dt><dd data-mm="diedV"></dd></div>
+      </dl>
+      <p class="mm-modal__bio" data-mm="bio"></p>
+      <h3 class="mm-modal__h3" data-mm="worksT"></h3>
+      <ul class="mm-modal__works" data-mm-list></ul>
+      <p class="mm-modal__src"></p>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  "use strict";
+  var MM = {"ar": {"kicker": "من مكتبتنا", "name": "محمد منير", "role": "مغني وممثل مصري — «الكينج»", "bornL": "الميلاد", "bornV": "10 أكتوبر 1954 — منشية النوبة، أسوان", "diedL": "الوفاة", "diedV": "21 ديسمبر 2026 — عن 72 سنة", "bio": "محمد منير من أشهر مغني مصر. اتولد سنة 1954 في قرية منشية النوبة بأسوان، وأسرته من الأسر اللي اتهجّرت من النوبة بسبب السد العالي. غنّى قريب من خمسين سنة وطلع أكتر من عشرين ألبوم، وخلط الألحان النوبية بالموسيقى الحديثة والجاز. بدايته كانت بألبوم «علموني عنيكي» سنة 1977، والانطلاقة الحقيقية بألبوم «شبابيك» سنة 1981. لقب «الكينج» جه من مسرحية «الملك هو الملك». مثّل في أفلام يوسف شاهين زي «حدوتة مصرية» و«المصير»، وغنى أغاني مسلسل «بكار». رحل في 21 ديسمبر 2026 بعد صراع مع المرض.", "worksT": "أبرز الأعمال", "works": ["ألبومات: علموني عنيكي (1977) · شبابيك (1981) · شوكولاتة (1989)", "أفلام: حدوتة مصرية (1982) · اليوم السادس · المصير", "مسرح: الملك هو الملك (1988)", "تلفزيون وأطفال: جمهورية زفتى · المغني · أغاني مسلسل بكار"], "srcL": "المصدر: ويكيبيديا العربية — محمد منير", "close": "إغلاق"}, "en": {"kicker": "From our library", "name": "Mohamed Mounir", "role": "Egyptian singer and actor — “El King”", "bornL": "Born", "bornV": "10 October 1954 — Manshiyat al-Nuba, Aswan", "diedL": "Died", "diedV": "21 December 2026 — aged 72", "bio": "Mohamed Mounir was one of Egypt’s best-known singers. He was born in 1954 in the village of Manshiyat al-Nuba in Aswan, to a family displaced from Nubia when the High Dam was built. He sang for nearly fifty years and released more than twenty albums, mixing Nubian melodies with modern music and jazz. His first album was “Allamouni Enayki” in 1977, and “Shababik” in 1981 made him a star. The nickname “El King” came from the play “El Malek Howa El Malek”. He acted in Youssef Chahine’s films such as “An Egyptian Story” and “Destiny”, and sang the songs of the cartoon “Bakkar”. He died on 21 December 2026 after an illness.", "worksT": "Best known for", "works": ["Albums: Allamouni Enayki (1977) · Shababik (1981) · Chocolate (1989)", "Films: An Egyptian Story (1982) · The Sixth Day · Destiny", "Theatre: El Malek Howa El Malek (1988)", "TV and children: Zafta Republic · El Moghanni · Bakkar songs"], "srcL": "Source: Arabic Wikipedia — Mohamed Mounir", "close": "Close"}, "fr": {"kicker": "De notre bibliothèque", "name": "Mohamed Mounir", "role": "Chanteur et acteur égyptien — « El King »", "bornL": "Naissance", "bornV": "10 octobre 1954 — Manshiyat al-Nuba, Assouan", "diedL": "Décès", "diedV": "21 décembre 2026 — à 72 ans", "bio": "Mohamed Mounir était l’un des chanteurs les plus connus d’Égypte. Né en 1954 à Manshiyat al-Nuba, près d’Assouan, dans une famille déplacée de Nubie à cause du haut barrage. Il a chanté pendant près de cinquante ans et publié plus de vingt albums, mêlant mélodies nubiennes, musique moderne et jazz. Son premier album date de 1977, et « Shababik » (1981) l’a rendu célèbre. Son surnom « El King » vient de la pièce « El Malek Howa El Malek ». Il a joué dans des films de Youssef Chahine comme « Une histoire égyptienne » et « Le Destin ». Il est mort le 21 décembre 2026 après une maladie.", "worksT": "Ses œuvres marquantes", "works": ["Albums : Allamouni Enayki (1977) · Shababik (1981) · Chocolate (1989)", "Films : Une histoire égyptienne (1982) · Le Sixième Jour · Le Destin", "Théâtre : El Malek Howa El Malek (1988)"], "srcL": "Source : Wikipédia en arabe — Mohamed Mounir", "close": "Fermer"}, "de": {"kicker": "Aus unserer Bibliothek", "name": "Mohamed Mounir", "role": "Ägyptischer Sänger und Schauspieler — „El King“", "bornL": "Geboren", "bornV": "10. Oktober 1954 — Manshiyat al-Nuba, Assuan", "diedL": "Gestorben", "diedV": "21. Dezember 2026 — mit 72 Jahren", "bio": "Mohamed Mounir war einer der bekanntesten Sänger Ägyptens. Er wurde 1954 im Dorf Manshiyat al-Nuba bei Assuan geboren, in einer Familie, die wegen des Assuan-Staudamms aus Nubien vertrieben wurde. Er sang fast fünfzig Jahre und veröffentlichte über zwanzig Alben, in denen er nubische Melodien mit moderner Musik und Jazz verband. Sein erstes Album erschien 1977, mit „Shababik“ (1981) wurde er berühmt. Seinen Spitznamen „El King“ verdankt er dem Theaterstück „El Malek Howa El Malek“. Er spielte in Filmen von Youssef Chahine wie „Eine ägyptische Geschichte“ und „Das Schicksal“. Er starb am 21. Dezember 2026 nach einer Krankheit.", "worksT": "Bekannte Werke", "works": ["Alben: Allamouni Enayki (1977) · Shababik (1981) · Chocolate (1989)", "Filme: Eine ägyptische Geschichte (1982) · Der sechste Tag · Das Schicksal", "Theater: El Malek Howa El Malek (1988)"], "srcL": "Quelle: Arabische Wikipedia — Mohamed Mounir", "close": "Schließen"}, "es": {"kicker": "De nuestra biblioteca", "name": "Mohamed Mounir", "role": "Cantante y actor egipcio — «El King»", "bornL": "Nacimiento", "bornV": "10 de octubre de 1954 — Manshiyat al-Nuba, Asuán", "diedL": "Fallecimiento", "diedV": "21 de diciembre de 2026 — a los 72 años", "bio": "Mohamed Mounir fue uno de los cantantes más conocidos de Egipto. Nació en 1954 en la aldea de Manshiyat al-Nuba, en Asuán, en una familia desplazada de Nubia por la presa de Asuán. Cantó casi cincuenta años y publicó más de veinte discos, mezclando melodías nubias con música moderna y jazz. Su primer disco es de 1977, y con «Shababik» (1981) se hizo famoso. Su apodo «El King» viene de la obra «El Malek Howa El Malek». Actuó en películas de Youssef Chahine como «Una historia egipcia» y «El destino». Murió el 21 de diciembre de 2026 tras una enfermedad.", "worksT": "Obras destacadas", "works": ["Discos: Allamouni Enayki (1977) · Shababik (1981) · Chocolate (1989)", "Películas: Una historia egipcia (1982) · El sexto día · El destino", "Teatro: El Malek Howa El Malek (1988)"], "srcL": "Fuente: Wikipedia en árabe — Mohamed Mounir", "close": "Cerrar"}};
+  var SRC = "https://ar.wikipedia.org/wiki/%D9%85%D8%AD%D9%85%D8%AF_%D9%85%D9%86%D9%8A%D8%B1";
+  function lang(){ var l="ar"; try{ l = sessionStorage.getItem("mols.lang") || document.documentElement.lang || "ar"; }catch(e){} l=String(l||"ar").slice(0,2); return MM[l]?l:"ar"; }
+  function render(){
+    var m = document.getElementById("mm-modal"); if(!m) return;
+    var d = MM[lang()];
+    m.querySelectorAll("[data-mm]").forEach(function(el){ var k=el.getAttribute("data-mm"); if(d[k]!=null) el.textContent=d[k]; });
+    var ul = m.querySelector("[data-mm-list]"); if(ul){ ul.innerHTML=""; (d.works||[]).forEach(function(w){ var li=document.createElement("li"); li.textContent=w; ul.appendChild(li); }); }
+    var src = m.querySelector(".mm-modal__src");
+    if(src){ src.innerHTML=""; src.appendChild(document.createTextNode(d.srcL+" — ")); var a=document.createElement("a"); a.href=SRC; a.target="_blank"; a.rel="noopener"; a.textContent="ar.wikipedia.org"; src.appendChild(a); }
+    var x = m.querySelector(".mm-modal__x"); if(x) x.setAttribute("aria-label", d.close||"إغلاق");
+    var img = m.querySelector(".mm-modal__media img"); if(img) img.alt = d.name;
+  }
+  var lastFocus=null;
+  function open(){
+    var m=document.getElementById("mm-modal"); if(!m) return;
+    lastFocus=document.activeElement; render(); m.hidden=false;
+    document.body.style.overflow="hidden";
+    var x=m.querySelector(".mm-modal__x"); if(x) x.focus();
+  }
+  function close(){
+    var m=document.getElementById("mm-modal"); if(!m||m.hidden) return;
+    m.hidden=true; document.body.style.overflow="";
+    if(lastFocus&&lastFocus.focus) try{lastFocus.focus();}catch(e){}
+  }
+  function init(){
+    var img=document.querySelector(".hh-king"); if(!img||img.dataset.mmBound) return;
+    img.dataset.mmBound="1";
+    img.setAttribute("role","button"); img.setAttribute("tabindex","0");
+    img.setAttribute("aria-haspopup","dialog");
+    img.setAttribute("aria-label","محمد منير — اضغط لتقرأ تعريفه");
+    var wrap=img.closest(".hh-king-wrap");
+    if(wrap && !wrap.querySelector(".hh-king-info")){ var b=document.createElement("span"); b.className="hh-king-info"; b.setAttribute("aria-hidden","true"); b.textContent="i"; wrap.appendChild(b); }
+    img.addEventListener("click", open);
+    img.addEventListener("keydown", function(e){ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); open(); } });
+    var m=document.getElementById("mm-modal");
+    if(m){
+      m.addEventListener("click", function(e){ if(e.target && e.target.hasAttribute("data-mm-close")) close(); });
+      document.addEventListener("keydown", function(e){ if(e.key==="Escape") close(); });
+      m.addEventListener("keydown", function(e){
+        if(e.key!=="Tab") return;
+        var f=m.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])');
+        if(!f.length) return;
+        var first=f[0], last=f[f.length-1];
+        if(e.shiftKey && document.activeElement===first){ e.preventDefault(); last.focus(); }
+        else if(!e.shiftKey && document.activeElement===last){ e.preventDefault(); first.focus(); }
+      });
+    }
+    render();
+  }
+  document.addEventListener("mols:lang", function(){ setTimeout(render, 0); });
+  document.addEventListener("change", function(e){ if(e.target && e.target.id==="mols-lang") setTimeout(render,0); }, true);
+  if(document.readyState==="loading") document.addEventListener("DOMContentLoaded", init); else init();
+  setTimeout(init, 800);
 })();
 </script>
 </body>
