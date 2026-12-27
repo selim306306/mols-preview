@@ -1231,10 +1231,10 @@ html.wl-open,html.wl-open body{overflow:hidden!important}
     var x = m.querySelector(".mm-modal__x"); if(x) x.setAttribute("aria-label", d.close||"إغلاق");
     var img = m.querySelector(".mm-modal__media img"); if(img) img.alt = d.name;
   }
-  var lastFocus=null;
+  var lastFocus=null, openedAt=0;
   function open(){
     var m=document.getElementById("mm-modal"); if(!m) return;
-    lastFocus=document.activeElement; render(); m.hidden=false;
+    lastFocus=document.activeElement; render(); m.hidden=false; openedAt=Date.now();
     document.body.style.overflow="hidden";
     var x=m.querySelector(".mm-modal__x"); if(x) x.focus();
   }
@@ -1255,7 +1255,7 @@ html.wl-open,html.wl-open body{overflow:hidden!important}
     img.addEventListener("keydown", function(e){ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); open(); } });
     var m=document.getElementById("mm-modal");
     if(m){
-      m.addEventListener("click", function(e){ if(e.target && e.target.hasAttribute("data-mm-close")) close(); });
+      m.addEventListener("click", function(e){ if(Date.now()-openedAt<350) return; if(e.target && e.target.hasAttribute("data-mm-close")) close(); });
       document.addEventListener("keydown", function(e){ if(e.key==="Escape") close(); });
       m.addEventListener("keydown", function(e){
         if(e.key!=="Tab") return;
