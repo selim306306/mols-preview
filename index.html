@@ -1252,6 +1252,14 @@ html.wl-open,html.wl-open body{overflow:hidden!important}
     var wrap=img.closest(".hh-king-wrap");
     if(wrap && !wrap.querySelector(".hh-king-info")){ var b=document.createElement("span"); b.className="hh-king-info"; b.setAttribute("aria-hidden","true"); b.textContent="i"; wrap.appendChild(b); }
     img.addEventListener("click", open);
+    /* أي دوسة جوه مساحة الصورة تفتح الـmodal حتى لو عنصر تاني فوقها بياخد الحدث */
+    document.addEventListener("click", function(e){
+      if(e.target && e.target.closest && e.target.closest("#mm-modal")) return;
+      var m=document.getElementById("mm-modal"); if(m && !m.hidden) return;
+      var r=img.getBoundingClientRect();
+      if(r.width<10) return;
+      if(e.clientX>=r.left && e.clientX<=r.right && e.clientY>=r.top && e.clientY<=r.bottom) open();
+    }, true);
     img.addEventListener("keydown", function(e){ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); open(); } });
     var m=document.getElementById("mm-modal");
     if(m){
