@@ -38,6 +38,12 @@
 .prod-kind{font-size:12px;color:#8a6a22;font-weight:700}
 .prod-frame{width:100%;aspect-ratio:16/9;border:0;display:block;background:#000}
 .prod-note{text-align:center;margin:18px 0 0;font-size:13px;color:#6f6d63}
+/* تبويب إنتاج المكتبة — أول عنصر في القائمة، مميّز بالدهبي */
+.hdr-c__navprod>a{display:flex;align-items:center;gap:7px;background:linear-gradient(90deg,rgba(243,215,127,.22),rgba(243,215,127,.06));color:var(--hdr-gold-soft,#f3d77f);font-weight:800;box-shadow:inset 0 0 0 1px rgba(243,215,127,.35)}
+.hdr-c__navprod>a:hover{background:linear-gradient(90deg,rgba(243,215,127,.34),rgba(243,215,127,.12))}
+.hdr-c__navprod>a[aria-current]{box-shadow:inset 0 -3px 0 var(--hdr-gold,#d9a52c),inset 0 0 0 1px rgba(243,215,127,.45)}
+.hdr-c__navprod svg{width:17px;height:17px;flex:0 0 auto}
+@media(min-width:900px){.hdr-c__navprod{margin-inline-end:6px}}
 </style>
 
 </head>
@@ -60,6 +66,7 @@
 
   <nav class="hdr-c__nav" aria-label="القائمة الرئيسية">
     <ul>
+      <li class="hdr-c__navprod"><a href="https://selim306306.github.io/mols-preview/production.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.4l6 3.6-6 3.6z" fill="currentColor" stroke="none"/></svg><span data-nav-prod>إنتاج المكتبة</span></a></li>
       <li class="hdr-c__home"><a href="index.html">الرئيسية</a></li>
       <li><a href="index.html#catalog">الفهرس</a></li>
       <li><a href="index.html#ai">المساعد الذكي</a></li>
@@ -71,7 +78,6 @@
       <li><a href="curriculum/index.html">منهج المكتبة</a></li>
       <li><a href="index.html#about">عن المدرسة</a></li>
       <li><a href="index.html#certs">الشهادات</a></li>
-      <li><a href="https://selim306306.github.io/mols-preview/production.html" aria-current="page">إنتاج المكتبة</a></li>
       <li><a href="stats.html">إحصاء المسابقات</a></li>
       <li><a href="about.html">عن الموقع</a></li>
     </ul>
@@ -125,7 +131,7 @@
   function apply(){
     var t=L[lang()];
     document.querySelectorAll('[data-p]').forEach(function(el){ var k=el.getAttribute('data-p'); if(t[k]) el.textContent=t[k]; });
-    var nav=document.querySelector('a[href*="production.html"]'); if(nav&&t.nav) nav.textContent=t.nav;
+    var nav=document.querySelector('[data-nav-prod]'); if(nav&&t.nav) nav.textContent=t.nav;
     var g=document.getElementById('prod-grid'); if(g) g.innerHTML=ITEMS.map(function(it){return card(it,t);}).join('');
     try{ document.title=t.title+' — مكتبة مدرسة مكة المكرمة'; }catch(e){}
   }
