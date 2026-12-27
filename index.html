@@ -1,56 +1,331 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
+<base href="https://selim306306.github.io/mols/">
 <meta charset="UTF-8">
-<meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>[نسخة تجريبية] MOLS | مكتبة مدرسة مكة المكرمة الرسمية لغات</title>
-<meta name="description" content="البوابة الرسمية لمكتبة مدرسة مكة المكرمة الرسمية لغات - تصفح الفهرس، احجز كتابك، واسأل المساعد الذكي">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=26">
-<link rel="icon" href="assets/favicon.ico" sizes="any">
-<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
-<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<title>مكتبة المدرسة</title>
+<meta name="description" content="بوابة مكتبة المدرسة: الفهرس، الحجز، ألعاب تفاعلية وتلوين للأطفال، ومصادر التعلم.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:site_name" content="مكتبة مدرسة مكة المكرمة الرسمية للغات">
+<meta property="og:title" content="مكتبة مدرسة مكة المكرمة الرسمية للغات">
+<meta property="og:description" content="بوابة مكتبة المدرسة: الفهرس، الحجز، ألعاب تفاعلية وتلوين للأطفال، ومصادر التعلم.">
+<meta property="og:url" content="https://selim306306.github.io/mols/">
+<meta property="og:image" content="https://selim306306.github.io/mols/site/apple-touch-icon.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="مكتبة مدرسة مكة المكرمة الرسمية للغات">
+<meta name="twitter:description" content="بوابة مكتبة المدرسة: الفهرس، الحجز، ألعاب تفاعلية وتلوين للأطفال، ومصادر التعلم.">
+<meta name="twitter:image" content="https://selim306306.github.io/mols/site/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/tajawal-arabic-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/fonts/fonts.css?v=1">
+<link rel="stylesheet" href="assets/style.css?v=94">
+<link rel="stylesheet" href="assets/contest.css?v=17">
+<link rel="stylesheet" href="assets/p2.css?v=3">
+<link rel="stylesheet" href="assets/palette.css?v=19">
+<link rel="stylesheet" href="assets/header-final.css?v=19">
+<link rel="stylesheet" href="assets/king.css?v=5">
+<link rel="icon" href="site/favicon.ico" sizes="any" data-cfg-href="assets.favicon">
+<link rel="icon" type="image/png" sizes="32x32" href="site/favicon-32.png" data-cfg-href="assets.favicon32">
+<link rel="apple-touch-icon" href="site/apple-touch-icon.png" data-cfg-href="assets.appleTouch">
+<script src="site/school.config.js?v=3"></script>
 <meta name="theme-color" content="#1f3a5f">
+<style id="celebration-deco">
+/* ===== زينة احتفالية محايدة: أضواء + نجوم + بالونات ذهبية + ألعاب نارية + كونفيتي ===== */
+:root{--cb-ink:#0B2559;--cb-ink2:#0E2F70;--cb-gold:#D9A52C;--cb-goldl:#F3D77F;--cb-cream:#FFF7DF}
+@keyframes cb-tw{0%,100%{opacity:.4;transform:scale(.88)}50%{opacity:1;transform:scale(1.14)}}
+@keyframes cb-swing{from{transform:rotate(-3.5deg)}to{transform:rotate(3.5deg)}}
+@keyframes cb-float{from{transform:translateY(0) rotate(-2deg)}to{transform:translateY(-7px) rotate(2deg)}}
+@keyframes cb-fall{0%{transform:translate3d(0,-24px,0) rotate(0)}8%{opacity:.95}100%{transform:translate3d(28px,106vh,0) rotate(520deg);opacity:.12}}
+@keyframes cb-burst{0%{opacity:0;transform:scale(.45)}12%{opacity:.95;transform:scale(.85)}45%{opacity:.7;transform:scale(1)}100%{opacity:0;transform:scale(1.18)}}
+
+/* ---------- شريط العد التنازلي ---------- */
+.cb-band{position:relative;overflow:hidden;color:#fff;background:radial-gradient(150% 130% at 50% -45%,rgba(243,215,127,.28),transparent 62%),linear-gradient(180deg,#0B2559 0%,#0E2F70 58%,#0A2760 100%);border-bottom:2px solid var(--cb-gold);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 -22px 36px -28px rgba(243,215,127,.65)}
+.cb-band__in{position:relative;z-index:3;max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 14px 14px}
+@media (min-width:900px){.cb-band__in{gap:18px;padding:18px 24px 16px;padding-inline-end:124px}}
+.cb-count{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center}
+.cb-lbl{font-weight:800;font-size:15px;color:var(--cb-goldl);text-shadow:0 1px 9px rgba(217,165,44,.5)}
+.cb-main{display:flex;align-items:baseline;justify-content:center;flex-wrap:wrap;gap:8px}
+.cb-num{font-size:46px;font-weight:900;line-height:1;font-variant-numeric:tabular-nums;color:var(--cb-goldl);text-shadow:0 2px 0 rgba(6,23,63,.5),0 0 18px rgba(243,215,127,.55)}
+@supports ((-webkit-background-clip:text) or (background-clip:text)){.cb-num{background:linear-gradient(180deg,#FFFCF0 0%,#F3D77F 52%,#D9A52C 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;text-shadow:none;filter:drop-shadow(0 2px 6px rgba(217,165,44,.45))}}
+@media (min-width:900px){.cb-num{font-size:40px}}
+.cb-unit{font-size:14px;font-weight:800}
+.cb-time{font-size:12.5px;font-weight:700;color:rgba(255,255,255,.84);font-variant-numeric:tabular-nums}
+.cb-year{flex:none;position:relative;z-index:2;display:block;font-weight:900;font-size:28px;line-height:1;letter-spacing:.5px;font-variant-numeric:tabular-nums;color:var(--cb-goldl);text-shadow:0 2px 0 rgba(6,23,63,.55),0 0 16px rgba(243,215,127,.55),0 0 34px rgba(217,165,44,.35);-webkit-text-stroke:.4px rgba(255,244,214,.55);user-select:none}
+@media (min-width:900px){.cb-year{font-size:40px;text-shadow:0 3px 0 rgba(6,23,63,.5),0 0 20px rgba(243,215,127,.6),0 0 44px rgba(217,165,44,.4)}}
+@media (max-width:349px){.cb-year{font-size:26px}}
+.cb-band__sparks{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.cb-spark{position:absolute;width:5px;height:5px;border-radius:50%;background:radial-gradient(circle,#FFFDF5 0%,#F3D77F 55%,rgba(217,165,44,0) 74%);box-shadow:0 0 8px 2px rgba(243,215,127,.5);animation:cb-tw 3.6s ease-in-out infinite}
+.cb-spark.st{width:9px;height:9px;background:none;box-shadow:none}
+.cb-spark.st::before{content:"";display:block;width:100%;height:100%;background:linear-gradient(180deg,#FFF7DF,#F3D77F 60%,#D9A52C);clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);filter:drop-shadow(0 0 4px rgba(243,215,127,.75))}
+.cb-balloons{position:absolute;bottom:-4px;inset-inline-start:8px;width:104px;height:92px;z-index:1;pointer-events:none;display:none}
+.cb-balloons--r{inset-inline-start:auto;inset-inline-end:8px;transform:scaleX(-1)}
+@media (min-width:900px){.cb-balloons{display:block}}
+.cb-bal{position:absolute;bottom:0;width:34px;height:42px;border-radius:50% 50% 47% 47%/44% 44% 56% 56%;background:radial-gradient(circle at 34% 26%,#FFFCF0 0%,#F7E3A2 18%,#E5B94C 48%,#C08A18 78%,#8A6208 100%);box-shadow:0 12px 20px -12px rgba(6,23,63,.8),inset -3px -6px 10px rgba(122,86,6,.4),inset 2px 3px 6px rgba(255,255,255,.5);animation:cb-float 6s ease-in-out infinite alternate}
+.cb-bal::after{content:"";position:absolute;inset-inline-start:50%;top:100%;width:1.5px;height:22px;background:linear-gradient(180deg,rgba(243,215,127,.95),rgba(243,215,127,.12));transform:translateX(-50%)}
+.cb-bal::before{content:"";position:absolute;bottom:-3px;inset-inline-start:50%;transform:translateX(-50%);width:7px;height:5px;background:linear-gradient(180deg,#E5B94C,#8A6208);clip-path:polygon(50% 100%,0 0,100% 0)}
+.cb-bal.b1{inset-inline-start:2px;bottom:14px}
+.cb-bal.b2{inset-inline-start:32px;bottom:36px;width:29px;height:36px;animation-delay:-2.2s}
+.cb-bal.b3{inset-inline-start:62px;bottom:4px;width:25px;height:31px;animation-delay:-3.6s}
+.cb-fw{position:absolute;z-index:1;pointer-events:none;opacity:0;animation:cb-burst 7s ease-out infinite}
+.cb-fw svg{display:block;width:100%;height:100%;overflow:visible}
+.cb-fw--band1{inset-inline-end:11%;top:2px;width:96px;height:96px;animation-delay:1.1s}
+.cb-fw--band2{inset-inline-start:22%;bottom:-10px;width:78px;height:78px;animation-delay:4.3s;display:none}
+@media (min-width:900px){.cb-fw--band2{display:block}}
+@media (max-width:899px){.cb-fw--band1{width:74px;height:74px;inset-inline-end:5%;top:0}}
+.cb-fw--wl1{inset-inline-start:4%;top:3%;width:150px;height:150px;animation-delay:.6s}
+.cb-fw--wl2{inset-inline-end:5%;top:11%;width:112px;height:112px;animation-delay:3.2s;display:none}
+@media (min-width:900px){.cb-fw--wl2{display:block}}
+@media (max-width:899px){.cb-fw--wl1{width:118px;height:118px;top:6%}}
+
+/* ---------- حبل الأضواء + النجوم المتدلية ---------- */
+.cb-lights{position:relative;height:46px;background:linear-gradient(180deg,#0E2F70 0%,#0B2559 100%);pointer-events:none;overflow:hidden}
+@media (max-width:899px){.cb-lights{height:40px}}
+.cb-lights__wire,.cb-foot__wire{position:absolute;inset:0;width:100%;height:100%;display:block}
+.cb-lights .cb-b,.cb-foot .cb-b{position:absolute;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#F3D77F 45%,#D9A52C 100%);animation:cb-tw 3.4s ease-in-out infinite}
+.cb-lights .cb-b{width:10px;height:10px;box-shadow:0 0 10px 3px rgba(243,215,127,.5),0 0 22px 9px rgba(217,165,44,.2)}
+.cb-lights .cb-b.w{background:radial-gradient(circle at 35% 30%,#fff,#FFFFFF 48%,#DCE6F7 100%);box-shadow:0 0 10px 3px rgba(255,255,255,.55),0 0 22px 9px rgba(220,230,247,.22)}
+.cb-lights .cb-b.a{background:radial-gradient(circle at 35% 30%,#FFF3D6,#FFC46B 45%,#C77A12 100%);box-shadow:0 0 10px 3px rgba(255,196,107,.5),0 0 22px 9px rgba(199,122,18,.2)}
+.cb-star{position:absolute;top:0;display:flex;flex-direction:column;align-items:center;transform-origin:top center;animation:cb-swing 6.2s ease-in-out infinite alternate;z-index:2}
+.cb-star i{display:block;width:1px;height:var(--th,13px);background:linear-gradient(180deg,rgba(217,165,44,.9),rgba(217,165,44,.35))}
+.cb-star b{display:block;width:var(--sz,18px);height:var(--sz,18px);background:linear-gradient(180deg,#FFF7DF,#F3D77F 55%,#D9A52C 100%);clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);filter:drop-shadow(0 4px 8px rgba(6,23,63,.5));animation:cb-tw 3.4s ease-in-out infinite}
+@media (max-width:899px){.cb-star{display:none}}
+.cb-foot{position:absolute;top:-14px;inset-inline:0;height:40px;pointer-events:none;z-index:3}
+.cb-foot .cb-b{width:8px;height:8px;box-shadow:0 0 8px 2px rgba(243,215,127,.45),0 0 18px 7px rgba(217,165,44,.16)}
+
+/* ---------- كونفيتي ---------- */
+.cb-confetti{position:fixed;inset:0;pointer-events:none;z-index:60;overflow:hidden}
+.cb-conf{position:absolute;top:-18px;animation:cb-fall linear infinite}
+.cb-conf.sq{background:linear-gradient(180deg,#FFF7DF,#F3D77F 60%,#D9A52C);border-radius:1.5px;box-shadow:0 0 6px rgba(243,215,127,.45)}
+.cb-conf.rd{border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#F3D77F 55%,#D9A52C)}
+.cb-conf.st{background:linear-gradient(180deg,#FFF7DF,#F3D77F 60%,#D9A52C);clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
+
+/* ---------- زرار الموسيقى (نفس شكله وسلوكه) ---------- */
+.xm-music{position:fixed;inset-inline-start:14px;bottom:14px;z-index:70;display:inline-flex;align-items:center;justify-content:center;gap:0;width:52px;height:52px;padding:0;border:1.5px solid rgba(243,215,127,.6);border-radius:50%;cursor:pointer;background:linear-gradient(180deg,#0E2F70,#091F52);color:#fff;font-size:19px;box-shadow:0 10px 22px -10px rgba(6,23,63,.8)}
+.xm-music:focus-visible{outline:3px solid #F3D77F;outline-offset:2px}
+.xm-music[aria-pressed="true"]{background:linear-gradient(180deg,#D9A52C,#8A6208);color:#091F52}
+@keyframes xm-music-pulse{0%{box-shadow:0 0 0 0 rgba(243,215,127,.85)}70%{box-shadow:0 0 0 18px rgba(243,215,127,0)}100%{box-shadow:0 0 0 0 rgba(243,215,127,0)}}
+.xm-music.xm-pulse{animation:xm-music-pulse 1.2s ease-out 2}
+.xm-music{transition:opacity .18s ease,transform .18s ease}
+.xm-music.xm-away{opacity:0;pointer-events:none;transform:scale(.9)}
+
+/* ---------- شريط المدرسة: الشعار والاسم في وسط الشريط ---------- */
+.hdr-c__band{position:relative;justify-content:center;text-align:center}
+.hdr-c__band>div{min-width:0}
+.hh-hero{position:relative}
+/* زر المسابقة في الهيرو */
+.hh-copy .cn-cta{min-height:42px;padding:0 18px;font-size:15px;gap:8px;margin-top:14px;box-shadow:0 7px 16px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.6)}
+.hh-copy .cn-cta svg{width:16px;height:16px}
+@keyframes cn-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.025)}}
+@media (max-width:719px){.hh-copy .cn-cta{min-height:39px;padding:0 15px;font-size:13.5px;margin-top:11px}}
+
+/* ===== شاشة الدخول (welcome): البوستر + زرار دخول، مرة واحدة في الجلسة ===== */
+.wl{position:fixed;inset:0;z-index:9999;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(14px,3vh,26px);padding:clamp(12px,3vw,30px);background:radial-gradient(120% 90% at 50% 20%,#123A7D 0%,#0B2559 46%,#061534 100%);transition:opacity .32s ease}
+.wl[hidden]{display:none!important}
+.wl.is-out{opacity:0;pointer-events:none}
+.wl__glow{position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(60% 42% at 50% 92%,rgba(243,215,127,.22),transparent 72%),radial-gradient(52% 38% at 50% 4%,rgba(243,215,127,.13),transparent 72%)}
+.cb-wl{position:absolute;inset-inline:0;height:44px;pointer-events:none;z-index:2;overflow:hidden}
+.cb-wl--top{top:0}
+.cb-wl--bottom{bottom:0}
+.cb-wl svg{display:block;width:100%;height:100%}
+.cb-wl .cb-b{position:absolute;border-radius:50%;width:9px;height:9px;background:radial-gradient(circle at 35% 30%,#fff,#F3D77F 45%,#D9A52C 100%);box-shadow:0 0 9px 3px rgba(243,215,127,.7),0 0 18px 7px rgba(217,165,44,.25);animation:cb-tw 3.4s ease-in-out infinite}
+.cb-wl .cb-b.w{background:radial-gradient(circle at 35% 30%,#fff,#FFFFFF 48%,#DCE6F7 100%);box-shadow:0 0 9px 3px rgba(255,255,255,.65)}
+.cb-wl .cb-b.a{background:radial-gradient(circle at 35% 30%,#FFF3D6,#FFC46B 45%,#C77A12 100%);box-shadow:0 0 9px 3px rgba(255,196,107,.6)}
+.wl__stage{position:relative;z-index:1;flex:0 1 auto;min-height:0;width:100%;display:flex;align-items:center;justify-content:center}
+.wl__poster{display:block;max-width:100%;max-height:calc(100dvh - 170px);width:auto;height:auto;border-radius:16px;box-shadow:0 30px 70px -24px rgba(0,0,0,.8),0 0 0 1px rgba(243,215,127,.32);-webkit-user-select:none;user-select:none;-webkit-user-drag:none}
+.wl__btn{position:relative;z-index:1;flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-height:56px;min-width:min(300px,84vw);padding:0 clamp(30px,8vw,56px);border:2px solid rgba(255,247,223,.75);border-radius:999px;cursor:pointer;background:linear-gradient(180deg,#F6DD8F 0%,#F3D77F 18%,#D9A52C 62%,#B8861B 100%);color:#0B2559;font:800 clamp(18px,4.6vw,22px)/1 Tajawal,system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.2px;box-shadow:0 14px 30px -12px rgba(217,165,44,.85),inset 0 1px 0 rgba(255,255,255,.6);-webkit-tap-highlight-color:transparent}
+.wl__btn:hover{filter:brightness(1.04)}
+.wl__btn:active{transform:scale(.985)}
+.wl__btn:focus-visible{outline:3px solid #FFF7DF;outline-offset:3px}
+html.wl-open,html.wl-open body{overflow:hidden!important}
+@media (max-width:380px){.wl__btn{min-height:52px}}
+@media (prefers-reduced-motion:no-preference){.wl__btn{animation:wl-in .5s ease-out both}}
+@keyframes wl-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.cb-conf,.cb-spark,.cb-fw,.cb-bal,.cb-star,.cb-star b,.cb-lights .cb-b,.cb-foot .cb-b,.cb-wl .cb-b{animation:none!important}.cb-conf{display:none}}
+</style>
+<style>
+.prod-main{padding:18px 0 40px;background:linear-gradient(180deg,#fbf9f3 0%,#f4efe2 100%)}
+.prod-wrap{max-width:1100px;margin:0 auto;padding:0 14px}
+.prod-head{text-align:center;margin:6px 0 18px}
+.prod-kicker{margin:0 0 6px;font-size:12px;font-weight:800;letter-spacing:.5px;color:#a8853a}
+.prod-h{margin:0;font-size:26px;line-height:1.25;color:#0c112d;font-weight:900}
+.prod-sub{margin:8px auto 0;max-width:640px;font-size:14px;line-height:1.7;color:#4b4a44}
+.prod-grid{display:grid;grid-template-columns:1fr;gap:14px}
+@media(min-width:600px){.prod-grid{grid-template-columns:1fr 1fr}}
+@media(min-width:980px){.prod-grid{grid-template-columns:1fr 1fr 1fr;gap:18px}}
+.prod-card{background:#fff;border:1px solid #e7e1d1;border-radius:16px;overflow:hidden;box-shadow:0 3px 14px rgba(12,17,45,.09);display:flex;flex-direction:column}
+.prod-thumb{position:relative;display:block;width:100%;padding:0;border:0;background:#0c112d;aspect-ratio:16/9;cursor:pointer;overflow:hidden}
+.prod-thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .25s ease}
+.prod-card:hover .prod-thumb img{transform:scale(1.03)}
+.prod-play{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(180deg,rgba(12,17,45,0) 40%,rgba(12,17,45,.45) 100%)}
+.prod-play i{width:54px;height:54px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+.prod-play i::after{content:"";display:block;width:0;height:0;border-style:solid;border-width:9px 0 9px 15px;border-color:transparent transparent transparent #0c112d;margin-inline-start:4px}
+.prod-dur{position:absolute;bottom:8px;inset-inline-start:8px;background:rgba(12,17,45,.86);color:#EFC96A;font-size:12px;font-weight:800;padding:2px 9px;border-radius:999px;direction:ltr}
+.prod-body{padding:10px 12px 13px;display:flex;flex-direction:column;gap:4px}
+.prod-title{font-size:16px;font-weight:800;color:#0c112d;line-height:1.35}
+.prod-kind{font-size:12px;color:#8a6a22;font-weight:700}
+.prod-frame{width:100%;aspect-ratio:16/9;border:0;display:block;background:#000}
+.prod-note{text-align:center;margin:18px 0 0;font-size:13px;color:#6f6d63}
+/* تبويب إنتاج المكتبة — أول عنصر في القائمة، مميّز بالدهبي */
+.hdr-c__navprod>a{display:flex;align-items:center;gap:7px;background:linear-gradient(90deg,rgba(243,215,127,.22),rgba(243,215,127,.06));color:var(--hdr-gold-soft,#f3d77f);font-weight:800;box-shadow:inset 0 0 0 1px rgba(243,215,127,.35)}
+.hdr-c__navprod>a:hover{background:linear-gradient(90deg,rgba(243,215,127,.34),rgba(243,215,127,.12))}
+.hdr-c__navprod>a[aria-current]{box-shadow:inset 0 -3px 0 var(--hdr-gold,#d9a52c),inset 0 0 0 1px rgba(243,215,127,.45)}
+.hdr-c__navprod svg{width:17px;height:17px;flex:0 0 auto}
+@media(min-width:900px){.hdr-c__navprod{margin-inline-end:6px}}
+
+/* ===== بانر إنتاج المكتبة ===== */
+.phb{position:relative;display:flex;align-items:center;gap:12px;overflow:hidden;text-decoration:none;background:linear-gradient(90deg,#0b2559,#0E2F70 45%,#123a86);border-top:2px solid #d9a52c;border-bottom:2px solid #d9a52c;padding:12px 14px}
+.phb__glow{position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(243,215,127,.30) 50%,transparent 65%);transform:translateX(-120%);animation:phbSweep 7s ease-in-out infinite;pointer-events:none}
+@keyframes phbSweep{0%{transform:translateX(-120%)}55%,100%{transform:translateX(120%)}}
+.phb__ico{flex:0 0 auto;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:rgba(243,215,127,.16);border:1.5px solid rgba(243,215,127,.6);color:#f3d77f}
+.phb__ico svg{width:22px;height:22px}
+.phb__txt{display:flex;flex-direction:column;gap:2px;min-width:0}
+.phb__t{font-size:17px;font-weight:900;color:#f3d77f;line-height:1.3}
+.phb__s{font-size:12.5px;font-style:normal;color:#e8eefb;opacity:.92;line-height:1.4}
+.phb__cta{margin-inline-start:auto;flex:0 0 auto;display:flex;align-items:center;gap:6px;background:#f3d77f;color:#0b2559;font-weight:900;font-size:13px;padding:8px 12px;border-radius:999px;white-space:nowrap}
+.phb__cta svg{animation:phbNudge 1.8s ease-in-out infinite}
+@keyframes phbNudge{0%,100%{transform:translateX(0)}50%{transform:translateX(-4px)}}
+@media(prefers-reduced-motion:reduce){.phb__glow,.phb__cta svg{animation:none}}
+@media(max-width:420px){.phb{padding:10px 12px;gap:9px}.phb__ico{width:34px;height:34px}.phb__ico svg{width:19px;height:19px}.phb__t{font-size:15.5px}.phb__s{font-size:11.5px}.phb__cta{font-size:12px;padding:7px 10px}}
+/* ===== قسم إنتاج المكتبة ===== */
+.prod-home{padding:18px 0 6px;background:linear-gradient(180deg,#fbf9f3 0%,#f4efe2 100%)}
+.prod-home-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 2px}
+.prod-home-h{margin:0;font-size:20px;font-weight:900;color:#0c112d}
+.prod-more{display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:800;color:#0b2559;text-decoration:none;background:rgba(243,215,127,.35);padding:6px 10px;border-radius:999px}
+.prod-more:hover{background:rgba(243,215,127,.6)}
+.prod-home-sub{margin:0 0 12px;font-size:13px;color:#5b5749}
+@media(min-width:600px){.prod-home-h{font-size:22px}}
+</style>
 </head>
-<body class="home preview">
-<div class="pv-badge" role="status">نسخة تجريبية للتصميم · الحجز والتواصل معطّلان هنا</div>
+<body class="home">
 
-<div class="topbar">
-  <div class="container tb-in">
-    <nav class="tb-links" aria-label="روابط سريعة">
-      <a href="#top"><svg viewBox="0 0 48 48" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22L24 7l18 15M11 19v21h26V19"/></svg> الرئيسية</a><i></i><a href="#about">عن المكتبة</a><i></i><a href="#contact" id="tb-contact">اتصل بنا</a>
-    </nav>
-    <span class="tb-name" id="tb-name">مدرسة مكة المكرمة الرسمية لغات</span>
-    <span class="tb-date"><svg viewBox="0 0 48 48" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="9" width="34" height="32" rx="5"/><path d="M7 19h34M16 5v8M32 5v8"/></svg> <span id="tb-date"></span></span>
+<!-- شاشة الدخول: مدخل الموقع. تظهر مرة واحدة في الجلسة، ودوسة «دخول» هي التفاعل اللي بيسمح للموسيقى تشتغل -->
+<div class="wl" id="wl" role="dialog" aria-modal="true" aria-labelledby="wlBtn">
+  <span class="wl__glow" aria-hidden="true"></span>
+  <div class="cb-fw cb-fw--wl1" aria-hidden="true"></div>
+  <div class="cb-fw cb-fw--wl2" aria-hidden="true"></div>
+  <div class="cb-wl cb-wl--top" aria-hidden="true"><svg aria-hidden="true"></svg><div class="cb-wl__bulbs"></div><div class="cb-wl__stars"></div></div>
+  <div class="wl__stage">
+    <img class="wl__poster" id="wlPoster" src="assets/img/welcome-poster.webp" alt="مكتبة مدرسة مكة المكرمة الرسمية للغات" width="1400" height="1400" fetchpriority="high" decoding="async">
   </div>
+  <button class="wl__btn" id="wlBtn" type="button">دخول</button>
+  <div class="cb-wl cb-wl--bottom" aria-hidden="true"><svg aria-hidden="true"></svg><div class="cb-wl__bulbs"></div></div>
 </div>
+<script>
+(function(){
+  "use strict";
+  var T = { ar:'دخول', en:'Enter', fr:'Entrer', de:'Eintreten', es:'Entrar' };
+  var box = document.getElementById('wl'), btn = document.getElementById('wlBtn');
+  if (!box || !btn) return;
+  var seen = false;
+  try { seen = sessionStorage.getItem('mols.welcome') === '1'; } catch (e) {}
+  if (seen){ if (box.parentNode) box.parentNode.removeChild(box); return; }
+  var lg = 'ar';
+  try { lg = sessionStorage.getItem('mols.lang') || document.documentElement.lang || 'ar'; } catch (e) {}
+  lg = String(lg || 'ar').slice(0, 2);
+  btn.textContent = T[lg] || T.ar;
+  try { document.documentElement.classList.add('wl-open'); } catch (e) {}
+  var done = false;
+  function enter(){
+    if (done) return;
+    done = true;
+    try { sessionStorage.setItem('mols.welcome', '1'); } catch (e) {}
+    /* الدوسة دي تفاعل حقيقي، فالموسيقى تبدأ منها فورًا — إلا لو الزائر كان قافلها بنفسه من زرار ♪ */
+    var off = false;
+    try { off = localStorage.getItem('xmasMusicOnV2') === '0'; } catch (e) {}
+    if (!off){
+      try {
+        var on = window.__xmState ? window.__xmState() : false;
+        if (window.__xmPlay && !on) window.__xmPlay();
+      } catch (e) {}
+    }
+    box.classList.add('is-out');
+    try { document.documentElement.classList.remove('wl-open'); } catch (e) {}
+    setTimeout(function(){ if (box.parentNode) box.parentNode.removeChild(box); }, 340);
+    var top = document.getElementById('top');
+    if (top){ try { top.setAttribute('tabindex','-1'); top.focus({preventScroll:true}); } catch (e) {} }
+  }
+  btn.addEventListener('click', enter);
+  box.addEventListener('keydown', function(e){ if (e.key === 'Escape') enter(); });
+})();
+</script>
 
-<header class="site-header" id="top">
-  <div class="container hh">
-    <div class="hh-top">
-      <img class="brand-logo" src="assets/logo.webp" alt="شعار مدرسة مكة المكرمة الرسمية لغات" width="150" height="150">
-      <div class="hh-title">
-        <h1 id="brand-school">مكتبة مدرسة مكة المكرمة الرسمية لغات</h1>
-        <small id="brand-short">محافظة بورسعيد - إدارة شمال التعليمية</small>
-        <div class="gold-pill"><i></i><span>بوابتك إلى المعرفة والإبداع</span><i></i></div>
-      </div>
-      <button class="nav-toggle" id="nav-toggle" aria-label="القائمة">
-        <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
-        <span>القائمة</span>
-      </button>
-      <nav class="main-nav" id="main-nav">
-        <a href="#catalog">الفهرس</a>
-        <a href="#ai">المساعد الذكي</a>
-        <a href="#reserve">حجز كتاب</a>
-        <a href="#honor">لوحة الشرف</a>
-        <a href="#about">عن المدرسة</a>
-      </nav>
+<header class="hdr-c" dir="rtl" id="top">
+  <input type="checkbox" id="hdr-c-chk" class="hdr-c__chk">
+  <div class="hdr-c__top">
+    <p class="hdr-c__gov"><span>محافظة بورسعيد</span><span>إدارة شمال التعليمية</span></p>
+    <p class="hdr-c__by">إعداد وتطوير محمد حامد</p>
+    <time class="hdr-c__date" datetime="2026-12-04">الجمعة، 4 ديسمبر 2026</time>
+    <label class="hdr-c__burger" for="hdr-c-chk" aria-label="القائمة"><span></span></label>
+  </div>
+  <!-- زينة محايدة: حبل أضواء ذهبي + نجوم متدلية -->
+  <div class="cb-lights" aria-hidden="true">
+    <svg class="cb-lights__wire" aria-hidden="true"><defs><linearGradient id="cb-wire-g" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8A6208"/><stop offset=".5" stop-color="#D9A52C"/><stop offset="1" stop-color="#8A6208"/></linearGradient></defs></svg>
+    <div class="cb-lights__bulbs"></div>
+    <div class="cb-lights__stars"></div>
+  </div>
+  <div class="hdr-c__band">
+    <img class="hdr-c__logo" src="site/logo.webp" alt="شعار المدرسة" width="56" height="56">
+    <div>
+      <h1 class="hdr-c__name" id="hdr-school">مكتبة مدرسة مكة المكرمة الرسمية للغات</h1>
+      <p class="hdr-c__tag">بوابتك إلى المعرفة والإبداع</p>
     </div>
-    <div class="hh-hero">
-      <picture><source media="(max-width: 640px)" srcset="assets/img/hero-library-m.webp" width="1400" height="600"><img class="hh-img" src="assets/img/hero-library.webp" alt="" width="1536" height="1024" fetchpriority="high"></picture>
+  </div>
+
+  <nav class="hdr-c__nav" aria-label="القائمة الرئيسية">
+    <ul>
+      <li class="hdr-c__navprod"><a href="https://selim306306.github.io/mols-preview/production.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.4l6 3.6-6 3.6z" fill="currentColor" stroke="none"/></svg><span data-nav-prod>إنتاج المكتبة</span></a></li>
+      <li class="hdr-c__home"><a href="index.html">الرئيسية</a></li>
+      <li><a href="index.html#catalog" aria-current="page">الفهرس</a></li>
+      <li><a href="index.html#ai">المساعد الذكي</a></li>
+      <li><a href="index.html#reserve">حجز كتاب</a></li>
+      <li><a href="index.html#contest">المسابقة</a></li>
+      <li><a href="index.html#honor">لوحة الشرف</a></li>
+      <li><a href="kids.html">ركن الأطفال</a></li>
+      <li><a href="inclusion/inclusion.html">الدمج وأصحاب الهمم</a></li>
+      <li><a href="curriculum/index.html">منهج المكتبة</a></li>
+      <li><a href="index.html#about">عن المدرسة</a></li>
+      <li><a href="index.html#certs">الشهادات</a></li>
+      <li><a href="stats.html">إحصاء المسابقات</a></li>
+      <li><a href="about.html">عن الموقع</a></li>
+    </ul>
+  </nav>
+</header>
+<script>(function(){var t=document.querySelector(".hdr-c__date");if(t){var d=new Date(),p=function(n){return(n<10?"0":"")+n};t.setAttribute("datetime",d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate()));try{t.textContent=new Intl.DateTimeFormat("ar-EG-u-nu-latn",{weekday:"long",day:"numeric",month:"long",year:"numeric"}).format(d)}catch(e){}}var h=document.getElementById("hdr-school"),c=window.SCHOOL_CONFIG;if(h&&c&&c.school&&c.school.name)h.textContent="مكتبة "+c.school.name;})();</script>
+<!-- زينة محايدة: شريط العد التنازلي + بالونات وألعاب نارية -->
+<section class="cb-band" aria-label="عد تنازلي">
+  <div class="cb-band__sparks" aria-hidden="true"></div>
+  <div class="cb-fw cb-fw--band1" aria-hidden="true"></div>
+  <div class="cb-fw cb-fw--band2" aria-hidden="true"></div>
+  <div class="cb-balloons" aria-hidden="true"><span class="cb-bal b1"></span><span class="cb-bal b2"></span><span class="cb-bal b3"></span></div>
+  <div class="cb-balloons cb-balloons--r" aria-hidden="true"><span class="cb-bal b1"></span><span class="cb-bal b2"></span><span class="cb-bal b3"></span></div>
+  <div class="cb-band__in">
+    <div class="cb-count">
+      <span class="cb-lbl" id="xmLbl">باقي على السنة الجديدة</span>
+      <span class="cb-main"><span class="cb-num" id="xmDays">0</span><span class="cb-unit" id="xmUnit">يوم</span><span class="cb-time" id="xmTime">00:00:00</span></span>
+    </div>
+    <span class="cb-year" id="xmYear">2027</span>
+  </div>
+</section>
+<a class="phb" href="https://selim306306.github.io/mols-preview/production.html" aria-label="إنتاج المكتبة">
+  <span class="phb__glow" aria-hidden="true"></span>
+  <span class="phb__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M10 8.4l6 3.6-6 3.6z" fill="currentColor" stroke="none"/></svg></span>
+  <span class="phb__txt"><b class="phb__t" data-pb="t">إنتاج المكتبة</b><i class="phb__s" data-pb="s">أغاني وكليبات من إنتاج مكتبتنا</i></span>
+  <span class="phb__cta"><span data-pb="c">شوف الكل</span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></span>
+</a>
+<section class="prod-home" id="productions" aria-labelledby="prod-home-h">
+  <div class="prod-wrap">
+    <div class="prod-home-head">
+      <h2 class="prod-home-h" id="prod-home-h" data-pb="h">إنتاج المكتبة</h2>
+      <a class="prod-more" href="https://selim306306.github.io/mols-preview/production.html"><span data-pb="all">شوف الكل</span><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
+    </div>
+    <p class="prod-home-sub" data-pb="sub">أغاني وكليبات من إنتاج المكتبة</p>
+    <div class="prod-grid" id="prod-home-grid"></div>
+  </div>
+</section>
+<div class="container hh">
+<div class="hh-hero">
+      <picture><source media="(max-width: 640px)" srcset="assets/img/hero-library-m.webp" width="900" height="386"><img class="hh-img" src="assets/img/hero-library.webp" alt="" width="1100" height="733" fetchpriority="high"></picture>
       <svg class="hh-shape" viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true">
         <defs>
           <linearGradient id="gn" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1b4aa0"/><stop offset=".55" stop-color="#0e2f70"/><stop offset="1" stop-color="#091f52"/></linearGradient>
@@ -71,34 +346,46 @@
         <button type="submit" aria-label="بحث"><svg viewBox="0 0 48 48" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="21" cy="21" r="12"/><path d="M30 30l11 11"/></svg></button>
       </form>
     </div>
-  </div>
-</header>
+<div class="hh-king-wrap">
+  <span class="hh-king-glow" aria-hidden="true"></span>
+  <img class="hh-king" src="assets/img/hero-mounir.webp" srcset="assets/img/hero-mounir-m.webp 620w, assets/img/hero-mounir.webp 1200w" sizes="(max-width:719px) 80vw, 50vw" alt="محمد منير" width="1200" height="1200" fetchpriority="high" decoding="async">
+  <span class="hh-king-shadow" aria-hidden="true"></span>
+</div>
 
+</div>
+<p class="hh-credit">صورة محمد منير: Euku / Wikimedia Commons · <a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="license noopener" target="_blank">CC BY-SA 3.0</a></p>
 <main>
+  <section class="feat-wrap" aria-label="أقسام مميزة">
+    <div class="container feat">
+      <a class="feat-card feat-kids" href="kids.html" id="kids-entry"><span class="feat-ico"><svg viewBox="0 0 48 48" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 11c-4-3-10-4-17-4v28c7 0 13 1 17 4 4-3 10-4 17-4V7c-7 0-13 1-17 4zM24 11v28"/></svg></span><span class="feat-txt"><strong>ركن الأطفال والألعاب</strong><small>تلوين وألعاب تفاعلية وأوراق عمل لمرحلة KG والمراحل الأولى</small></span><span class="feat-go" aria-hidden="true">←</span></a>
+      <a class="feat-card feat-learn" href="inclusion/inclusion.html" id="learn-entry"><span class="feat-ico"><svg viewBox="0 0 48 48" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="15" r="6"/><path d="M10 40c0-8 6-13 14-13s14 5 14 13M6 26l6 3M42 26l-6 3"/></svg></span><span class="feat-txt"><strong>مصادر التعلم</strong><small>الدمج وأصحاب الهمم</small></span><span class="feat-go" aria-hidden="true">←</span></a>
+      <a class="feat-card feat-learn" href="curriculum/index.html" id="curriculum-entry" style="grid-column:1/-1"><span class="feat-ico"><svg viewBox="0 0 48 48" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 12h13v26H9zM26 12h13v26H26zM12 18h7M12 24h7M29 18h7M29 24h7"/></svg></span><span class="feat-txt"><strong>منهج المكتبة</strong><small>المناهج كاملة من KG إلى الثالث الثانوي: أهداف ودروس وشرح وامتحانات</small></span><span class="feat-go" aria-hidden="true">←</span></a>
+      <a class="feat-more" href="about.html#strategies">الأسس العلمية للموقع <svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
+    </div>
+  </section>
+
   <section class="tiles-wrap" aria-label="خدمات المكتبة">
     <div class="container tiles">
-      <a class="tile t-navy" href="#catalog"><span class="tile-ico"><img src="assets/img/ic-catalog.webp" alt="" width="64" height="64" decoding="async"></span><strong>الفهرس الإلكتروني</strong><small>ابحث في مكتبتنا</small></a>
-      <a class="tile t-gold" href="#reserve"><span class="tile-ico"><img src="assets/img/ic-booking.webp" alt="" width="64" height="64" decoding="async"></span><strong>حجز الكتب</strong><small>احجز كتابك الآن</small></a>
-      <a class="tile t-navy" href="#ai"><span class="tile-ico"><img src="assets/img/ic-ai.webp" alt="" width="64" height="64" decoding="async"></span><strong>المساعد الذكي</strong><small>اسأل .. واحصل على إجابة</small></a>
-      <a class="tile t-gold" href="#science"><span class="tile-ico"><img src="assets/img/ic-science.webp" alt="" width="64" height="64" decoding="async"></span><strong>بالقراءة والعلم</strong><small>أربع خطوات للتميّز</small></a>
-      <a class="tile t-navy" href="#about"><span class="tile-ico"><img src="assets/img/ic-about.webp" alt="" width="64" height="64" decoding="async"></span><strong>عن المدرسة</strong><small>هويتنا وإدارتنا</small></a>
-      <a class="tile t-gold" href="#honor"><span class="tile-ico"><img src="assets/img/ic-honor.webp" alt="" width="64" height="64" decoding="async"></span><strong>لوحة الشرف</strong><small>أبناؤنا المتميزون</small></a>
+      <a class="tile t-navy" href="#catalog"><span class="tile-ico"><img src="assets/img/ic-catalog.webp" alt="" width="64" height="64" decoding="sync" loading="eager"></span><span class="tile-txt"><strong>الفهرس الإلكتروني</strong><small>ابحث في مكتبتنا</small></span></a>
+      <a class="tile t-gold" href="#reserve"><span class="tile-ico"><img src="assets/img/ic-booking.webp" alt="" width="64" height="64" decoding="sync" loading="eager"></span><span class="tile-txt"><strong>حجز الكتب</strong><small>احجز كتابك الآن</small></span></a>
+      <a class="tile t-navy" href="#ai"><span class="tile-ico"><img src="assets/img/ic-ai.webp" alt="" width="64" height="64" decoding="sync" loading="eager"></span><span class="tile-txt"><strong>المساعد الذكي</strong><small>اسأل .. واحصل على إجابة</small></span></a>
     </div>
   </section>
 
   <section class="panels-wrap">
     <div class="container panels">
       <article class="panel">
-        <header class="panel-h"><span class="ph-ico"><svg viewBox="0 0 48 48" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="9" width="34" height="30" rx="4"/><path d="M13 17h14M13 23h14M13 29h14M32 17h4v12h-4z"/></svg></span><h2>مواعيد وخدمات المكتبة</h2><a class="ph-more" href="#reserve">احجز الآن <b>&#8249;</b></a></header>
+        <header class="panel-h"><span class="ph-ico"><svg viewBox="0 0 48 48" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="9" width="34" height="30" rx="4"/><path d="M13 17h14M13 23h14M13 29h14M32 17h4v12h-4z"/></svg></span><h2>مواعيد وخدمات المكتبة</h2><a class="ph-more" href="#reserve">احجز الآن <b class="ph-ar"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></b></a></header>
         <div class="panel-b" id="svc-list">
-          <div class="svc"><span class="svc-img i1" aria-hidden="true"><svg viewBox="0 0 48 48" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 11c-4-3-10-4-17-4v28c7 0 13 1 17 4 4-3 10-4 17-4V7c-7 0-13 1-17 4zM24 11v28"/></svg></span><p>أمين المكتبة موجود لاستقبال الحجوزات وتسليم الكتب.</p><span class="svc-date"><b>الأحد</b><small>كل أسبوع</small></span></div>
-          <div class="svc"><span class="svc-img i2" aria-hidden="true"><svg viewBox="0 0 48 48" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="9" width="34" height="32" rx="5"/><path d="M7 19h34M16 5v8M32 5v8"/><path d="M17 30l5 5 9-10"/></svg></span><p>تُجهَّز الكتب المحجوزة للاستلام في هذا اليوم أيضًا.</p><span class="svc-date"><b>الخميس</b><small>كل أسبوع</small></span></div>
+          <div class="svc"><span class="svc-img i1" aria-hidden="true"><svg viewBox="0 0 48 48" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 11c-4-3-10-4-17-4v28c7 0 13 1 17 4 4-3 10-4 17-4V7c-7 0-13 1-17 4zM24 11v28"/></svg></span><p>أمين المكتبة موجود لاستقبال الحجوزات وتسليم الكتب.</p><span class="svc-date"><b class="svc-day"></b><small>كل أسبوع</small></span></div>
+          <div class="svc" id="svc-day2"><span class="svc-img i2" aria-hidden="true"><svg viewBox="0 0 48 48" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="9" width="34" height="32" rx="5"/><path d="M7 19h34M16 5v8M32 5v8"/><path d="M17 30l5 5 9-10"/></svg></span><p>تُجهَّز الكتب المحجوزة للاستلام في هذا اليوم أيضًا.</p><span class="svc-date"><b class="svc-day"></b><small>كل أسبوع</small></span></div>
           <div class="svc"><span class="svc-img i3" aria-hidden="true"><svg viewBox="0 0 48 48" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 41l3-10a17 17 0 1 1 7 7z"/></svg></span><p><a id="svc-wa" href="#" target="_blank" rel="noopener">تواصل مع أمين المكتبة عبر واتساب</a></p><span class="svc-date"><b id="svc-name">أمين المكتبة</b><small>للتواصل</small></span></div>
         </div>
+        <div class="lib-card"><img src="site/librarian.webp" data-cfg-src="assets.librarian" alt="أمين المكتبة" width="715" height="710"><div class="lib-card-t"><strong id="lib-card-name">أمين المكتبة</strong><small>أمين المكتبة</small></div></div>
         <p class="hero-days" id="hero-days"></p>
       </article>
       <article class="panel">
-        <header class="panel-h"><span class="ph-ico"><svg viewBox="0 0 48 48" width="44" height="44" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 11c-4-3-10-4-17-4v28c7 0 13 1 17 4 4-3 10-4 17-4V7c-7 0-13 1-17 4zM24 11v28"/></svg></span><h2>أحدث الكتب</h2><a class="ph-more" href="#catalog">عرض الكل <b>&#8249;</b></a></header>
+        <header class="panel-h"><span class="ph-ico"><svg viewBox="0 0 48 48" width="44" height="44" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 11c-4-3-10-4-17-4v28c7 0 13 1 17 4 4-3 10-4 17-4V7c-7 0-13 1-17 4zM24 11v28"/></svg></span><h2>أحدث الكتب</h2><a class="ph-more" href="#catalog">عرض الكل <b class="ph-ar"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></b></a></header>
         <div class="panel-b latest" id="latest-books"></div>
         <p class="latest-empty" id="latest-empty">يظهر هنا أحدث ما يُضاف إلى فهرس المكتبة.</p>
       </article>
@@ -111,28 +398,10 @@
       <p class="strip-text">المكتبة ... قلب المدرسة<br>ومنبع المعرفة</p>
       <div class="strip-stats" id="strip-stats">
         <div class="ss" data-key="books"><span class="ss-ico"><svg viewBox="0 0 48 48" width="38" height="38" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 11c-4-3-10-4-17-4v28c7 0 13 1 17 4 4-3 10-4 17-4V7c-7 0-13 1-17 4zM24 11v28"/></svg></span><div><small>كتب المكتبة</small><b class="stat-num" data-stat="books">0</b></div></div>
-        <div class="ss" data-key="students"><span class="ss-ico"><svg viewBox="0 0 48 48" width="38" height="38" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="17" cy="16" r="6"/><circle cx="33" cy="18" r="5"/><path d="M5 40c0-8 5-13 12-13s12 5 12 13M30 29c7-1 13 3 13 11"/></svg></span><div><small>عدد الطلاب</small><b class="stat-num" data-stat="students">0</b></div></div>
-        <div class="ss" data-key="loans"><span class="ss-ico"><svg viewBox="0 0 48 48" width="38" height="38" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 17h30M31 9l8 8-8 8M40 31H10M17 23l-8 8 8 8"/></svg></span><div><small>عدد الإعارات</small><b class="stat-num" data-stat="loans">0</b></div></div>
+        <div class="ss" data-key="visits"><span class="ss-ico"><svg viewBox="0 0 48 48" width="38" height="38" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="17" cy="16" r="6"/><circle cx="33" cy="18" r="5"/><path d="M5 40c0-8 5-13 12-13s12 5 12 13M30 29c7-1 13 3 13 11"/></svg></span><div><small>زيارات الموقع</small><b class="lv" id="st-total">0</b></div></div>
+        <div class="ss" data-key="today"><span class="ss-ico"><svg viewBox="0 0 48 48" width="38" height="38" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="9" width="34" height="32" rx="5"/><path d="M7 19h34M16 5v8M32 5v8"/><path d="M17 30l5 5 9-10"/></svg></span><div><small>زيارات اليوم</small><b class="lv" id="st-today">0</b></div></div><div class="ss" data-key="reservations"><span class="ss-ico"><svg viewBox="0 0 48 48" width="38" height="38" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 17h30M31 9l8 8-8 8M40 31H10M17 23l-8 8 8 8"/></svg></span><div><small>حجوزات الموقع</small><b class="lv" id="st-reserve">0</b></div></div><div class="ss" data-key="aiq"><span class="ss-ico"><svg viewBox="0 0 48 48" width="38" height="38" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 6C13 6 4 13.6 4 23c0 5.2 2.8 9.9 7.3 13L10 44l9.6-5.3c1.4.2 2.9.3 4.4.3 11 0 20-7.6 20-17S35 6 24 6z"/></svg></span><div><small>أسئلة المساعد</small><b class="lv" id="st-ai">0</b></div></div>
       </div>
       <svg class="strip-book" viewBox="0 0 160 90" aria-hidden="true"><path d="M80 18C58 4 28 4 6 14v58c22-8 52-8 74 8 22-16 52-16 74-8V14c-22-10-52-10-74 4z" fill="#0f2d63"/><path d="M80 24C60 12 32 12 12 20v48c20-6 48-6 68 8 20-14 48-14 68-8V20c-20-8-48-8-68 4z" fill="#fffaf0"/><path d="M80 24v52" stroke="#d9a52c" stroke-width="3"/><path d="M80 24C70 8 50 4 38 4" fill="none" stroke="#d9a52c" stroke-width="3" stroke-linecap="round"/></svg>
-    </div>
-  </section>
-
-
-  <!-- ===== Science motivation band ===== -->
-  <section class="science-band" id="science" aria-label="بالعلم نرتقي">
-    <div class="container">
-      <div class="section-head">
-        <h2>بالقراءة والعلم نرتقي</h2>
-        <p>أربع خطوات تصنع منك قارئًا وعالمًا صغيرًا</p>
-      </div>
-      <div class="sci-grid">
-        <div class="sci-card"><span class="sci-ico"><svg viewBox="0 0 48 48" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 11c-4-3-10-4-17-4v28c7 0 13 1 17 4 4-3 10-4 17-4V7c-7 0-13 1-17 4zM24 11v28"/><path d="M33 2l1.2 2.8L37 6l-2.8 1.2L33 10l-1.2-2.8L29 6l2.8-1.2z" fill="currentColor"/></svg></span><h3>اقرأ</h3><p>كتاب كل أسبوع يوسّع خيالك ومعرفتك.</p></div>
-        <div class="sci-card"><span class="sci-ico"><svg viewBox="0 0 48 48" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 4a12 12 0 0 0-6 22.4V31h12v-4.6A12 12 0 0 0 24 4z"/><path d="M18 36h12M20 41h8"/><path d="M24 12v6M21 18h6"/></svg></span><h3>اسأل</h3><p>العلم يبدأ بسؤال، فلا تتردد أن تسأل.</p></div>
-        <div class="sci-card"><span class="sci-ico"><svg viewBox="0 0 48 48" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="24" r="9"/><ellipse cx="24" cy="24" rx="20" ry="6.5" transform="rotate(-25 24 24)"/><circle cx="40" cy="9" r="1.4" fill="currentColor"/></svg></span><h3>اكتشف</h3><p>من الفضاء إلى الذرّة، عالم كامل بين صفحات الكتب.</p></div>
-        <div class="sci-card"><span class="sci-ico"><svg viewBox="0 0 48 48" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 5h12M20 5v14L9 38a4 4 0 0 0 3.6 6h22.8A4 4 0 0 0 39 38L28 19V5"/><path d="M13 31h22"/><circle cx="21" cy="37" r="1.2" fill="currentColor"/><circle cx="28" cy="35" r="1.2" fill="currentColor"/></svg></span><h3>جرّب</h3><p>حوّل ما قرأته إلى تجربة وفكرة جديدة.</p></div>
-      </div>
-      <p class="sci-quote">«اقرأ باسم ربك الذي خلق»</p>
     </div>
   </section>
 
@@ -143,7 +412,7 @@
         <h2>مختارات من مكتبتنا</h2>
         <p>بطاقات تتجدد تلقائياً من فهرس المكتبة الحقيقي</p>
       </div>
-      <div class="showcase" id="showcase"></div>
+      <div class="showcase-v2" id="showcase"></div>
     </div>
   </section>
 
@@ -162,10 +431,11 @@
         <div class="topic-chips" id="topic-chips"></div>
       </div>
       <p class="catalog-count" id="catalog-count"></p>
-      <div class="books-grid" id="books-grid"></div>
+      <div class="cat-pager" id="books-grid"></div>
       <div class="empty-state" id="catalog-empty" hidden>
         <p>الفهرس قيد التحديث — تابعنا قريباً.</p>
       </div>
+      <p class="cat-top"><a href="#" id="cat-top-link">↑ العودة لأعلى الصفحة</a></p>
     </div>
   </section>
 
@@ -174,69 +444,85 @@
     <div class="container">
       <div class="section-head">
         <h2>المساعد الذكي</h2>
-        <p>لا تعرف ماذا تقرأ؟ صف اهتماماتك وسيرشّح لك كتباً من مكتبتنا</p>
+        <p>لا تعرف ماذا تقرأ؟ صف اهتماماتك وسيرشّح لك كتباً من مكتبتنا.</p>
       </div>
       <div class="ai-box">
-        <div class="ai-messages" id="ai-messages">
-          <div class="ai-msg ai-msg-bot">أهلاً بك في مكتبة المدرسة! 📚 أخبرني: ما الذي تحبه؟ قصص مغامرات؟ علوم؟ تاريخ؟ وسأرشح لك كتاباً من فهرسنا.</div>
+        <div class="ai-onb" id="ai-onb" hidden>
+          <div class="ai-onb-top">
+            <span class="ai-avatar" aria-hidden="true">📚</span>
+            <div>
+              <strong>أهلاً بيك في مكتبة مكة!</strong>
+              <p>أنا مساعد المكتبة الذكي. قبل ما نبدأ، اسمك إيه؟</p>
+            </div>
+          </div>
+          <div class="ai-onb-name" id="ai-onb-name">
+            <input type="text" id="ai-name" maxlength="24" placeholder="اكتب اسمك هنا" autocomplete="off" inputmode="text">
+            <button type="button" class="btn btn-primary" id="ai-name-go">يلا نبدأ</button>
+          </div>
+          <div class="ai-roles" id="ai-roles" hidden>
+            <span>وإنت مين؟</span>
+            <button type="button" data-role="student">طالب</button>
+            <button type="button" data-role="teacher">معلم</button>
+            <button type="button" data-role="visitor">زائر</button>
+          </div>
         </div>
+        <div class="ai-messages" id="ai-messages"></div>
         <form class="ai-form" id="ai-form">
           <input type="text" id="ai-input" placeholder="مثال: أحب القصص عن الفضاء والعلماء…" autocomplete="off">
           <button type="submit" class="btn btn-primary" id="ai-send">اسأل</button>
         </form>
         <p class="ai-note" id="ai-note" hidden></p>
+        <p class="ai-note ai-privacy" id="ai-privacy">بيتسجل السؤال والصفة والبلد عشان نحسّن المساعد، من غير اسم ولا رقم تليفون ولا إيميل ولا IP.</p>
       </div>
     </div>
   </section>
+
+  
 
   <!-- ===== Reservation ===== -->
   <section class="section section-alt" id="reserve">
     <div class="container">
       <div class="section-head">
-        <h2>حجز كتاب</h2>
-        <p>اختر كتابك وسنجهزه لك لاستلامه من المكتبة <span id="reserve-days-note"></span></p>
+        <h2 data-i18n="rv_h2">حجز كتاب</h2>
+        <p><span data-i18n="rv_sub">اختر كتابك وسنجهزه لك لاستلامه من المكتبة</span> <span id="reserve-days-note"></span></p>
       </div>
       <div class="reserve-wrap">
         <form class="reserve-form card" id="reserve-form">
-          <label>الكتاب
+          <label><span data-i18n="rv_book">الكتاب</span>
             <input type="text" id="reserve-book-input" list="books-datalist" placeholder="ابحث عن الكتاب في الفهرس…" required>
             <datalist id="books-datalist"></datalist>
           </label>
+          <label><span data-i18n="rv_name">الاسم</span>
+            <input type="text" id="reserve-name" placeholder="اسم الطالب / المعلم" required minlength="2" maxlength="40" autocomplete="off">
+          </label>
           <div class="form-row">
-            <label>الاسم الثلاثي
-              <input type="text" id="reserve-name" placeholder="اسم الطالب / المعلم" required>
+            <label><span data-i18n="rv_grade">الصف</span>
+              <select id="reserve-grade" required><option value="">اختر الصف</option></select>
             </label>
-            <label>الصف / الفصل
-              <input type="text" id="reserve-class" placeholder="مثال: الصف السادس - فصل ٢">
+            <label><span data-i18n="rv_class">الفصل</span>
+              <select id="reserve-section" required><option value="">اختر الفصل</option></select>
             </label>
           </div>
-          <div class="form-row">
-            <label>أنت
-              <select id="reserve-type">
-                <option value="طالب">طالب</option>
-                <option value="معلم">معلم</option>
-                <option value="ولي أمر">ولي أمر</option>
-              </select>
-            </label>
-            <label>ملاحظات (اختياري)
-              <input type="text" id="reserve-notes" placeholder="أي تفاصيل إضافية">
-            </label>
-          </div>
-          <button type="submit" class="btn btn-primary btn-block">إرسال الحجز</button>
-          <p class="form-hint">يصل الحجز إلى أمين المكتبة مباشرة، ويُجهَّز الكتاب للاستلام يوم الحضور.</p>
+          <label class="consent-row"><input type="checkbox" id="reserve-consent" required>
+            <span>أنا ولي أمر الطالب/الطالبة، وأوافق على حفظ اسمه وفصله وبيانات الكتاب المحجوز لتنفيذ الحجز والإعارة من مكتبة المدرسة فقط، وأعلم أن إشعار الحجز قد يصل إلى أمين المكتبة على تطبيق تيليجرام، وأن بيانات الحجز تُحذف من الموقع عند تسليم الكتاب أو إلغاء الحجز أو انتهاء مدته.</span></label>
+          <button type="submit" class="btn btn-primary btn-block" data-i18n="rv_send">إرسال الحجز</button>
+          <p class="form-hint" id="reserve-hint"><span data-i18n="rv_hint1">الحجز طلب مبدئي: الاسم والفصل فقط، بدون رقم هاتف. يؤكده أمين المكتبة عند حضورك بعد مراجعة المخزون، ويُلغى تلقائيًا بعد </span><span id="reserve-hold-days">٣</span><span data-i18n="rv_hint2"> أيام عمل. الحد الأقصى كتابان لكل طالب.</span></p>
+          <p class="form-hint data-line" id="reserve-data-line" data-i18n="rv_data">الحجز بيتحفظ في قاعدة بيانات المكتبة على Firebase، وبياناته (اسم الطالب والصف والكتاب) بتوصل لأمين المكتبة على بوت تيليجرام المكتبة عشان يجهّز الكتاب، ومش بتظهر لأي حد تاني. البيانات بتُحذف عند تسليم الكتاب أو إلغاء الحجز أو انتهاء مدته.</p>
+          <p class="res-limit" id="reserve-off" hidden role="status"></p>
         </form>
         <div class="reserve-done card" id="reserve-done" hidden>
           <div class="done-icon">✓</div>
-          <h3>تم تسجيل حجزك</h3>
+          <h3 data-i18n="rv_done_t">تم تسجيل حجزك</h3>
           <p id="reserve-done-text"></p>
-          <a href="#" class="btn btn-primary" id="reserve-whatsapp" target="_blank" rel="noopener">تأكيد الحجز عبر واتساب</a>
-          <button class="btn btn-outline" id="reserve-again">حجز كتاب آخر</button>
+          <button class="btn btn-outline" id="reserve-again" data-i18n="rv_again">حجز كتاب آخر</button>
         </div>
       </div>
     </div>
   </section>
 
   <!-- ===== Honor board ===== -->
+  <section class="section section-alt" id="contest" data-feature="contest"></section>
+
   <section class="section" id="honor">
     <div class="container">
       <div class="section-head">
@@ -245,6 +531,20 @@
       </div>
       <div class="honor-card" id="honor-card">
         <div class="honor-empty" id="honor-empty">تُعلن لوحة الشرف قريباً — اقرأ أكثر ليكون اسمك هنا! 🏆</div>
+      </div>
+      <div id="contest-cert" style="margin-top:26px;padding-top:20px;border-top:1px solid var(--line)">
+        <h3 style="margin:0 0 6px;font-size:19px">شهادة تقدير معتمدة</h3>
+        <p class="muted" style="margin:0 0 14px">شهادة تقدير معتمدة من إدارة المدرسة للفائزين في المسابقة الأسبوعية لأحسن قارئ — يمكن تحميلها من الأزرار بالأسفل.</p>
+        <div class="certs-grid">
+          <figure class="cert cert-main">
+            <button type="button" class="cert-btn" data-cert="assets/cert/contest-cert-teacher-2026-12-26.webp" aria-label="تكبير شهادة التقدير المعتمدة"><img src="assets/cert/contest-cert-teacher-2026-12-26.webp" alt="شهادة تقدير معتمدة — المسابقة الأسبوعية لأحسن قارئ، فرع المعلمين" width="1600" height="1131" loading="lazy"></button>
+            <figcaption>شهادة تقدير — المسابقة الأسبوعية لأحسن قارئ، فرع المعلمين (الأسبوع 19/12 – 25/12)</figcaption>
+          </figure>
+        </div>
+        <p style="display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 0">
+          <a class="btn btn-gold" href="assets/cert/contest-cert-teacher-2026-12-26.jpg" download>تحميل الشهادة (JPG)</a>
+          <a class="btn btn-outline" href="assets/cert/contest-cert-teacher-2026-12-26.pdf" download>تحميل الشهادة (PDF)</a>
+        </p>
       </div>
     </div>
   </section>
@@ -260,23 +560,583 @@
     </div>
   </section>
 
+  <!-- ===== Certificates ===== -->
+  <section class="section" id="certs">
+    <div class="container">
+      <div class="section-head">
+        <h2>شهادات وإنجازات أمين المكتبة</h2>
+        <p data-cfg="librarian.line"></p>
+      </div>
+      <details id="certs-tab" style="margin-top:6px">
+        <summary data-i18n="cert_tab" style="cursor:pointer;font-size:19px;font-weight:800;color:var(--navy);padding:8px 0">اعرض شهاداتي الثلاث</summary>
+        <div class="certs-wrap" style="padding-top:8px">
+        <div class="certs-info">
+          <h3>إنجازات موثّقة</h3>
+          <ul>
+            <li>المركز الخامس على مستوى الجمهورية في مسابقة الأخصائي المثالي، العام الدراسي 2023 / 2024.</li>
+            <li>إتمام تدريب eLibraryUSA، إبريل 2026.</li>
+            <li>المشاركة في برنامج المهارات الرقمية للجمهور المتخصص، المركز الأمريكي بالقاهرة، 25 و26 إبريل 2026.</li>
+          </ul>
+          <p class="muted">اضغط على أي شهادة لتكبيرها.</p>
+        </div>
+        <div class="certs-grid">
+          <figure class="cert cert-main"><button type="button" class="cert-btn" data-cert="assets/img/cert-1.webp" aria-label="تكبير شهادة الشكر والتقدير"><img src="assets/img/cert-1.webp" alt="شهادة شكر وتقدير من الإدارة العامة للمكتبات: المركز الخامس في مسابقة الأخصائي المثالي" loading="lazy"></button><figcaption>شهادة شكر وتقدير: المركز الخامس، الأخصائي المثالي 2023 / 2024</figcaption></figure>
+          <figure class="cert"><button type="button" class="cert-btn" data-cert="assets/img/cert-2.webp" aria-label="تكبير شهادة eLibraryUSA"><img src="assets/img/cert-2.webp" alt="شهادة إتمام تدريب eLibraryUSA" loading="lazy"></button><figcaption>شهادة إتمام تدريب eLibraryUSA</figcaption></figure>
+          <figure class="cert"><button type="button" class="cert-btn" data-cert="assets/img/cert-3.webp" aria-label="تكبير شهادة المركز الأمريكي بالقاهرة"><img src="assets/img/cert-3.webp" alt="شهادة مشاركة من المركز الأمريكي بالقاهرة في المهارات الرقمية" loading="lazy"></button><figcaption>شهادة مشاركة: المهارات الرقمية، المركز الأمريكي بالقاهرة</figcaption></figure>
+        </div>
+      </div>
+      </details>
+    </div>
+  </section>
+  <div class="cert-lb" id="cert-lb" hidden><button type="button" class="cert-x" aria-label="إغلاق">&times;</button></div>
+
 </main>
 
 <footer class="site-footer" id="contact">
+  <!-- زينة الفوتر: حبل أضواء ذهبي -->
+  <div class="cb-foot" aria-hidden="true">
+    <svg class="cb-foot__wire" aria-hidden="true"><defs><linearGradient id="cb-wire-f" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8A6208"/><stop offset=".5" stop-color="#D9A52C"/><stop offset="1" stop-color="#8A6208"/></linearGradient></defs></svg>
+    <div class="cb-foot__bulbs"></div>
+  </div>
+
   <svg class="foot-wave" viewBox="0 0 1000 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40V22C200 -2 420 34 640 16C780 5 900 8 1000 18V40Z" fill="#d9a52c"/><path d="M0 40V30C220 10 430 40 650 24C790 14 900 16 1000 26V40Z" fill="#0b2559"/></svg>
   <div class="container foot-in">
     <div class="foot-r"><p class="footer-school" id="footer-school"></p><p class="foot-motto">معًا .. نبني بالمعرفة</p></div>
-    <nav class="foot-links"><a href="#top">الرئيسية</a><i></i><a href="#about">عن المكتبة</a><i></i><a href="#catalog">الفهرس</a><i></i><a href="#reserve">حجز كتاب</a></nav>
+    <nav class="foot-links"><a href="inclusion/inclusion.html">الدمج وأصحاب الهمم</a><i></i><a href="#top">الرئيسية</a><i></i><a href="#about">عن المكتبة</a><i></i><a href="#catalog">الفهرس</a><i></i><a href="#reserve">حجز كتاب</a></nav>
     <a class="foot-wa" id="foot-wa" href="#" target="_blank" rel="noopener">تواصل مع أمين المكتبة</a>
   </div>
-  <p class="footer-rights">حقوق النشر والبرمجة محمد حامد 2026 بورسعيد — بالاشتراك مع Instinct</p>
+  <p class="footer-rights">جميع الحقوق محفوظة © 2026 · تطوير: محمد حامد</p>
+  <p class="footer-credit">بالاشتراك مع Instinct</p>
 </footer>
 
 <button class="to-top" id="to-top" aria-label="العودة للأعلى" hidden>
   <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="18 15 12 9 6 15"/></svg>
 </button>
 
-<script src="assets/app.js"></script>
-<script src="assets/preview.js"></script>
+<script src="assets/music.js?v=2"></script>
+<script src="assets/mixer.js?v=1"></script>
+<script src="assets/site-config.js?v=3"></script>
+<script src="assets/reserve-logic.js"></script>
+<script type="module" src="assets/fb.js?v=2"></script>
+<script src="assets/app.js?v=83"></script>
+<script src="assets/cert-gen.js?v=1"></script>
+<script src="assets/contest.js?v=58"></script>
+<script src="assets/p2.js?v=3" defer></script>
+<script src="assets/i18n.js?v=55"></script>
+<script src="assets/keep-top.js?v=6"></script>
+
+<!-- زينة محايدة: كونفيتي + زرار الموسيقى + السكربت -->
+<div class="cb-confetti" aria-hidden="true"></div>
+<button class="xm-music" id="xmMusic" type="button" aria-pressed="false" aria-label="تشغيل الموسيقى" title="تشغيل الموسيقى">♪</button>
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- نصوص العداد بلغات الموقع (بيتزامن مع مبدّل اللغة بتاعهم) ---------- */
+  var T = {
+    ar:{lbl:'باقي على السنة الجديدة', unit:'يوم'},
+    en:{lbl:'Days to the New Year', unit:'days'},
+    fr:{lbl:'Jours avant la nouvelle année', unit:'jours'},
+    de:{lbl:'Tage bis zum neuen Jahr', unit:'Tage'},
+    es:{lbl:'Días para el año nuevo', unit:'días'}
+  };
+  var lblEl=document.getElementById('xmLbl'), unitEl=document.getElementById('xmUnit');
+  function lang(){ var l=(document.documentElement.lang||'ar').slice(0,2).toLowerCase(); return T[l]?l:'ar'; }
+  function paintLang(){ var t=T[lang()]; if(lblEl) lblEl.textContent=t.lbl; if(unitEl) unitEl.textContent=t.unit; }
+  paintLang();
+  try { new MutationObserver(paintLang).observe(document.documentElement,{attributes:true,attributeFilter:['lang']}); } catch(e){}
+
+  /* ---------- العداد التنازلي: ١ يناير من السنة القادمة ---------- */
+  var dEl=document.getElementById('xmDays'), tEl=document.getElementById('xmTime');
+  function tick(){
+    var now=new Date(), target=new Date(now.getFullYear()+1,0,1,0,0,0);
+    var s=Math.max(0,Math.floor((target-now)/1000));
+    var d=Math.floor(s/86400), h=Math.floor(s%86400/3600), m=Math.floor(s%3600/60), sec=s%60;
+    if(dEl) dEl.textContent=d;
+    if(tEl) tEl.textContent=(h<10?'0':'')+h+':'+(m<10?'0':'')+m+':'+(sec<10?'0':'')+sec;
+  }
+  tick(); setInterval(tick,1000);
+
+  /* ---------- الموسيقى: تلقائية من أول تفاعل، مع زرار للتحكم ---------- */
+  /* المقطوعة: «Carol of the Bells (Shchedryk)» — لحن Mykola Leontovych (١٩١٦) بأداء
+     United States Air Force Heritage of America Band. التأليف والتسجيل ملك عام
+     (PD-USGov-Military-Air Force)، مفيش أي نسبة مطلوبة. الملف محلي AAC مونو ٦٤ ك/ث،
+     دقيقة و٥٠ ثانية، ٩٠٦ كيلوبايت بس، عشان تبدأ فورًا على نت الموبايل بدل ما يبدأ
+     التحميل لحظة اللمس وياخد ثواني. */
+  /* القايمة دي افتراضية بس — الإعدادات الحقيقية بتيجي من data/music.json اللي لوحة التحكم
+     بتنشره، فمحمد يقدر يغيّر التراك أو يضيف تراكات أو يوطّي الصوت من غير ما نلمس الكود. */
+  var TRACKS=[
+    { src:'assets/audio/shchedryk.m4a', gain:0.95 }
+  ];
+  var VOL=0.35, XFADE=1.6;
+  var btn=document.getElementById('xmMusic');
+  /* زرار الموسيقى عايم فوق قسم المسابقة وبيغطي زرار «ابدأ الاختبار» على الموبايل (٣٦٠) —
+     بيختفي وهو جوه قسم المسابقة، والموسيقى بتكمل شغل عادي، ويرجع بعد ما تخرج منه. */
+  (function(){
+    var sec=document.getElementById('contest');
+    if(!sec||!btn||!('IntersectionObserver' in window)) return;
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){ btn.classList.toggle('xm-away', e.isIntersecting); });
+    },{threshold:0});
+    io.observe(sec);
+  })();
+  var players=[new Audio(),new Audio()];
+  var cur=0, active=0, playingNow=false, errCount=0;
+  players.forEach(function(a){ a.preload='auto'; a.volume=0; });
+  /* التراك الأول بيبدأ تحميله مع تحميل الصفحة، فأول لمسة بتلاقي الصوت جاهز ويشتغل فورًا */
+  try{ players[0]._key=0; players[0].src=TRACKS[0].src; players[0].load(); }catch(e){}
+  /* وبعد أول تشغيل بنحمّل التراكات التانية في الخلفية عشان التنقل بينهم يبقى سلس */
+  var warmed=false;
+  function warmRest(){
+    if (warmed) return;
+    warmed=true;
+    for (var i=1;i<TRACKS.length;i++){
+      try{ var w=new Audio(); w.preload='auto'; w.src=TRACKS[i].src; w.load(); }catch(e){}
+    }
+  }
+  /* نبضة على زرار الصوت لو التشغيل اتأخر أو المتصفح منعه — إشارة من غير كلام */
+  function pulse(){
+    if (!btn) return;
+    btn.classList.remove('xm-pulse');
+    void btn.offsetWidth;
+    btn.classList.add('xm-pulse');
+    setTimeout(function(){ btn.classList.remove('xm-pulse'); }, 3000);
+  }
+
+  /* نصوص الزرار بخمس لغات من قاموس الموقع، ولو مش موجودة بترجع للعربي */
+  function mxLabel(k, fb){
+    try{
+      var lg = sessionStorage.getItem('mols.lang') || 'ar';
+      var d = window.molsI18n && window.molsI18n.dict && window.molsI18n.dict[lg];
+      if (d && d[k]) return d[k];
+    }catch(e){}
+    return fb;
+  }
+  function paint(on){
+    if(!btn) return;
+    var lbl = on ? mxLabel('music_off','إيقاف الموسيقى') : mxLabel('music_on','تشغيل الموسيقى');
+    btn.setAttribute('aria-pressed', on?'true':'false');
+    btn.setAttribute('aria-label', lbl);
+    btn.title = lbl;
+  }
+  /* مفتاح جديد للموسيقى: أي «مقفول» محفوظ من النسخة القديمة (xmasMusicOn) بيتلغي مرة واحدة،
+     فالموسيقى بترجع تلقائية للجميع، وأي اختيار جديد من الزرار بيتحفظ في المفتاح الجديد ويُحترم. */
+  var PREF='xmasMusicOnV2';
+  function savePref(on){ try{ localStorage.setItem(PREF, on?'1':'0'); }catch(e){} }
+
+  function fade(a,to,ms){
+    if (a._ft){ clearInterval(a._ft); a._ft=null; }
+    var v0=a.volume, steps=Math.max(1,Math.round(ms/50)), k=0;
+    a._ft=setInterval(function(){
+      k++;
+      a.volume=Math.max(0,Math.min(1,v0+(to-v0)*(k/steps)));
+      if (k>=steps){ clearInterval(a._ft); a._ft=null; if (to===0){ try{ a.pause(); }catch(e){} } }
+    },50);
+  }
+
+  /* عدّاد تشغيل كل تراك — بيحكم التكرار (repeat) اللي بيتظبط من لوحة التحكم:
+     0 = تكرار لا نهائي، 1 = مرة واحدة، أي رقم = عدد المرات. */
+  var plays={};
+  function advance(from){
+    var t=TRACKS[from]||{}, rep=(typeof t.repeat==='number'?t.repeat:1);
+    var n=plays[from]||0;
+    if (rep===0) return from;
+    if (n<rep) return from;
+    plays[from]=0;
+    return (from+1)%TRACKS.length;
+  }
+  function startTrack(i){
+    cur=((i%TRACKS.length)+TRACKS.length)%TRACKS.length;
+    plays[cur]=(plays[cur]||0)+1;
+    var old=players[active];
+    active=1-active;
+    var a=players[active];
+    a._sw=false;
+    if (a._key!==cur){ a._key=cur; a.src=TRACKS[cur].src; }
+    try{ a.currentTime = (TRACKS[cur] && TRACKS[cur].startAt > 0) ? TRACKS[cur].startAt : 0; }catch(e){}
+    a.volume=0;
+    var p=a.play(); if (p&&p.then) p.catch(function(){});
+    fade(a, VOL*TRACKS[cur].gain, 900);
+    if (old!==a && !old.paused) fade(old, 0, XFADE*1000);
+  }
+
+  players.forEach(function(a){
+    a.addEventListener('playing', function(){ errCount=0; playingNow=true; paint(true); warmRest(); });
+    a.addEventListener('timeupdate', function(){
+      if (a!==players[active] || a.paused || !a.duration) return;
+      /* لو التراك محدد له نهاية (endAt) بنقف عندها، وإلا بنكمل لآخر الملف */
+      var endAt = TRACKS[cur] && TRACKS[cur].endAt > 0 ? TRACKS[cur].endAt : a.duration;
+      if (a.currentTime >= endAt - 0.05){ if (!a._sw){ a._sw=true; startTrack(advance(cur)); } return; }
+      if (endAt - a.currentTime <= XFADE && !a._sw){ a._sw=true; startTrack(advance(cur)); }
+    });
+    a.addEventListener('ended', function(){ if (a===players[active]) startTrack(advance(cur)); });
+    a.addEventListener('error', function(){
+      if (a!==players[active]) return;
+      errCount++;
+      if (errCount>=TRACKS.length){ playingNow=false; paint(false); return; }
+      startTrack(cur+1);
+    });
+  });
+
+  function play(){
+    if (typeof musicOn !== 'undefined' && !musicOn) return;
+    if (mixerMode){
+      savePref(true);
+      if (window.MolsMixer){ window.MolsMixer.start(); playingNow = true; paint(true); }
+      return;
+    }
+    savePref(true);
+    var a=players[active];
+    if (a && a.src && a.currentTime>0.2 && (!a.duration || a.currentTime<a.duration-0.5)){
+      var p=a.play(); if (p&&p.then) p.catch(function(){});
+      fade(a, VOL*TRACKS[cur].gain, 600);
+    } else {
+      startTrack(cur);
+    }
+  }
+  function pause(){
+    if (mixerMode && window.MolsMixer) window.MolsMixer.stop();
+    players.forEach(function(a){ fade(a,0,500); });
+    playingNow=false; paint(false); savePref(false);
+  }
+  /* شاشة الدخول بتنادي الدالتين دول من جوه دوسة الزرار نفسها */
+  window.__xmPlay = play;
+  window.__xmState = function(){ return playingNow; };
+
+  /* ---------- إعدادات المالك: تشغيل/إيقاف، التراكات، الصوت، ووضع الميكسر ---------- */
+  var musicOn = true, mixerMode = false;
+  function applyMusicCfg(c){
+    if (!c) return;
+    musicOn = c.enabled !== false;
+    if (!musicOn){
+      players.forEach(function(a){ try{ a.pause(); }catch(e){} });
+      if (window.MolsMixer) window.MolsMixer.stop(true);
+      playingNow = false; paint(false);
+      if (btn) btn.hidden = true;
+      return;
+    }
+    if (typeof c.master === 'number') VOL = c.master;
+    if (typeof c.crossfade === 'number') XFADE = c.crossfade;
+    var chs = c.channels || [];
+    mixerMode = (c.mode === 'mixer');
+    if (chs.length){
+      var same = TRACKS.length === chs.length && TRACKS.every(function(t,i){ return t.src === chs[i].src; });
+      TRACKS = chs.map(function(t){ return { src:t.src, gain:(typeof t.gain === 'number' ? t.gain : 1), repeat:(typeof t.repeat === 'number' ? t.repeat : 1), startAt:(typeof t.startAt === 'number' ? t.startAt : 0), endAt:(typeof t.endAt === 'number' ? t.endAt : 0) }; });
+      plays = {}; cur = 0;
+      if (!same){
+        try{ players[0]._key = 0; players[0].src = TRACKS[0].src; players[0].load(); }catch(e){}
+        warmed = false;
+      }
+    }
+    if (window.MolsMixer){
+      window.MolsMixer.configure(c);
+      if (!mixerMode) window.MolsMixer.stop(true);
+    }
+    paint(playingNow);
+  }
+  if (window.MolsMusic) window.MolsMusic.load().then(applyMusicCfg);
+  /* قراءة حالة الموسيقى (للاختبار والصيانة): الإعداد المطبّق دلوقتي على الصفحة */
+  window.__xmCfg = function(){
+    return { on: musicOn, vol: VOL, mode: mixerMode ? 'mixer' : 'sequence', tracks: TRACKS.map(function(t){ return { src:t.src, repeat:t.repeat }; }), playing: playingNow };
+  };
+  if (btn){
+    btn.addEventListener('click', function(){ if (playingNow) pause(); else play(); });
+    paint(false);
+  }
+  /* المتصفح بيمنع أي تشغيل قبل تفاعل من الزائر. الموسيقى تلقائية: أول تفاعل حقيقي
+     (لمسة/كليك/مفتاح/سكرول، أو أي زرار دخول أو شاشة ترحيب) يشغّلها فورًا، إلا لو الزائر
+     كان قافلها بنفسه من زرار الصوت (xmasMusicOn === '0') فتفضل مقفولة وما ترجعش لوحدها. */
+  (function(){
+    var off=false;
+    try{
+      localStorage.removeItem('xmasMusicOn');            /* التفضيل القديم بيتشال خلاص */
+      off = localStorage.getItem(PREF)==='0';
+    }catch(e){}
+    if (off) return;
+    var busy=false, tries=0;
+    var EVTS=['pointerdown','touchstart','touchend','click','keydown','wheel','scroll'];
+    function stop(){
+      EVTS.forEach(function(t){ window.removeEventListener(t, kick, {capture:true}); });
+    }
+    function kick(){
+      if (playingNow){ stop(); return; }
+      if (busy) return;
+      busy=true; tries++;
+      play();
+      /* لو مفيش صوت خلال ٧٠٠ مللي (نت بطيء أو المتصفح منع التشغيل) جرّب تاني،
+         ونبّض زرار الصوت عشان الزائر يعرف إن فيه صوت مستني */
+      setTimeout(function(){
+        busy=false;
+        if (playingNow){ stop(); return; }
+        if (tries<=3) play();
+        pulse();
+        setTimeout(function(){ if (playingNow) stop(); }, 1200);
+      }, 700);
+    }
+    EVTS.forEach(function(t){ window.addEventListener(t, kick, {capture:true, passive:true}); });
+  })();
+
+  /* محاولة تشغيل تلقائي محضة أول ما الصفحة تجهز (من غير أي تفاعل): كروم وسفاري بيسمحوا بيها
+     للزوار اللي زاروا الموقع قبل كده أو عندهم تفاعل سابق مع الصوت. لو رفضوا مفيش أي حاجة
+     بتتغير في الصفحة، وأول لمسة بتبدأ الصوت زي ما هو. محاولات قليلة مؤدبة، مفيش لوب. */
+  (function(){
+    var off=false;
+    try{ off = localStorage.getItem(PREF)==='0'; }catch(e){}
+    if (off) return;
+    var tries=0;
+    function attempt(){
+      if (playingNow || tries>=3) return;
+      tries++;
+      play();
+    }
+    function burst(){
+      attempt();
+      setTimeout(attempt, 1000);
+      setTimeout(attempt, 2500);
+    }
+    if (document.readyState==='complete' || document.readyState==='interactive') setTimeout(burst, 0);
+    else window.addEventListener('load', burst);
+    document.addEventListener('visibilitychange', function(){ if (!document.hidden) attempt(); });
+  })();
+  window.addEventListener('pagehide', function(){ players.forEach(function(a){ try{ a.pause(); }catch(e){} }); });
+})();
+
+</script>
+<script>
+/* ===== زينة احتفالية محايدة: أضواء ونجوم وكونفيتي وألعاب نارية + الصفحة تفتح من فوق ===== */
+(function(){
+  "use strict";
+  var reduce = false;
+  try { reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (e) {}
+  function W(){ return Math.max(320, document.documentElement.clientWidth || window.innerWidth || 0); }
+  function pts(w, baseY, amp, n){
+    var a = [], i;
+    for (i = 0; i <= n; i++){ var t = i / n; a.push([t * w, baseY + amp * Math.sin(Math.PI * t)]); }
+    return a;
+  }
+
+  /* ---------- ١) حبل الأضواء ---------- */
+  function drawRope(svg, box, o){
+    if (!svg || !box) return;
+    var w = W(), n = Math.max(6, Math.min(o.max, Math.round(w / o.gap))), P = pts(w, o.baseY, o.amp, n), i;
+    svg.setAttribute('viewBox', '0 0 ' + w + ' ' + o.h);
+    var d = P.map(function(p, k){ return (k ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1); }).join(' ');
+    var path = svg.querySelector('path');
+    if (!path){
+      path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      path.setAttribute('fill', 'none');
+      path.setAttribute('stroke', o.wire);
+      path.setAttribute('stroke-width', '2');
+      path.setAttribute('stroke-linecap', 'round');
+      svg.appendChild(path);
+    }
+    path.setAttribute('d', d);
+    box.innerHTML = '';
+    for (i = 0; i < n; i++){
+      var bx = (P[i][0] + P[i + 1][0]) / 2;
+      var by = (P[i][1] + P[i + 1][1]) / 2 + o.drop;
+      var b = document.createElement('i');
+      b.className = 'cb-b' + (i % 3 === 1 ? ' w' : (i % 3 === 2 ? ' a' : ''));
+      b.style.left = (bx - o.size / 2).toFixed(1) + 'px';
+      b.style.top = by.toFixed(1) + 'px';
+      b.style.animationDelay = (i * 0.17).toFixed(2) + 's';
+      box.appendChild(b);
+    }
+  }
+
+  /* ---------- ٢) النجوم المتدلية ---------- */
+  function drawStars(box, o){
+    if (!box) return;
+    box.innerHTML = '';
+    var w = W();
+    if (w < 900) return;
+    var spots = [[0.06, 17], [0.14, 13], [0.22, 20], [0.78, 20], [0.86, 13], [0.94, 17]];
+    spots.forEach(function(s, i){
+      var t = s[0], y = o.baseY + o.amp * Math.sin(Math.PI * t);
+      var el = document.createElement('span');
+      el.className = 'cb-star';
+      el.style.left = (t * w - s[1] / 2).toFixed(1) + 'px';
+      el.style.top = y.toFixed(1) + 'px';
+      el.style.setProperty('--th', '13px');
+      el.style.setProperty('--sz', s[1] + 'px');
+      el.style.animationDelay = (-i * 0.9).toFixed(2) + 's';
+      el.innerHTML = '<i></i><b></b>';
+      box.appendChild(el);
+    });
+  }
+
+  /* ---------- ٣) الألعاب النارية ---------- */
+  function firework(el){
+    if (!el) return;
+    var ns = 'http://www.w3.org/2000/svg';
+    var svg = document.createElementNS(ns, 'svg');
+    svg.setAttribute('viewBox', '0 0 100 100');
+    svg.setAttribute('aria-hidden', 'true');
+    var g = document.createElementNS(ns, 'g');
+    g.setAttribute('fill', 'none'); g.setAttribute('stroke', '#F3D77F');
+    g.setAttribute('stroke-width', '1.7'); g.setAttribute('stroke-linecap', 'round');
+    var dots = document.createElementNS(ns, 'g');
+    dots.setAttribute('fill', '#FFF7DF');
+    for (var i = 0; i < 12; i++){
+      var a = i * Math.PI / 6;
+      var x1 = 50 + Math.cos(a) * 10, y1 = 50 + Math.sin(a) * 10;
+      var x2 = 50 + Math.cos(a) * 40, y2 = 50 + Math.sin(a) * 40;
+      var p = document.createElementNS(ns, 'path');
+      p.setAttribute('d', 'M' + x1.toFixed(1) + ' ' + y1.toFixed(1) + 'L' + x2.toFixed(1) + ' ' + y2.toFixed(1));
+      g.appendChild(p);
+      var c = document.createElementNS(ns, 'circle');
+      c.setAttribute('cx', x2.toFixed(1)); c.setAttribute('cy', y2.toFixed(1)); c.setAttribute('r', '1.7');
+      dots.appendChild(c);
+    }
+    svg.appendChild(g); svg.appendChild(dots); el.appendChild(svg);
+  }
+
+  /* ---------- ٤) البريق في شريط العداد ---------- */
+  function sparks(box){
+    if (!box || reduce) return;
+    var html = '', i;
+    for (i = 0; i < 16; i++){
+      var star = (i % 4 === 0);
+      var extra = star ? '' : 'width:' + (3 + Math.random() * 3).toFixed(1) + 'px;height:' + (3 + Math.random() * 3).toFixed(1) + 'px;';
+      html += '<span class="cb-spark' + (star ? ' st' : '') + '" style="left:' + (4 + Math.random() * 92).toFixed(1) + '%;top:' + (8 + Math.random() * 78).toFixed(1) + '%;' + extra + 'animation-delay:' + (-Math.random() * 3.4).toFixed(2) + 's"></span>';
+    }
+    box.innerHTML = html;
+  }
+
+  /* ---------- ٥) الكونفيتي ---------- */
+  function confetti(box){
+    if (!box || reduce) return;
+    var small = window.matchMedia && window.matchMedia('(max-width:600px)').matches;
+    var n = small ? 14 : 24, html = '', i, shapes = ['sq', 'st', 'rd'];
+    for (i = 0; i < n; i++){
+      var sz = (6 + Math.random() * 6).toFixed(1), l = (Math.random() * 100).toFixed(1);
+      var d = (Math.random() * 14 + 13).toFixed(1), dl = (-Math.random() * 26).toFixed(1);
+      var o = (Math.random() * 0.45 + 0.4).toFixed(2);
+      html += '<span class="cb-conf ' + shapes[i % 3] + '" style="width:' + sz + 'px;height:' + sz + 'px;left:' + l + '%;animation-duration:' + d + 's;animation-delay:' + dl + 's;opacity:' + o + '"></span>';
+    }
+    box.innerHTML = html;
+  }
+
+  function build(){
+    var small = W() < 900;
+    var band = document.querySelector('.cb-lights');
+    if (band){
+      var o = {h: band.clientHeight || 46, baseY: 7, amp: small ? 12 : 18, gap: small ? 48 : 66,
+               max: small ? 14 : 26, drop: 6, size: small ? 9 : 10, wire: 'url(#cb-wire-g)'};
+      drawRope(band.querySelector('.cb-lights__wire'), band.querySelector('.cb-lights__bulbs'), o);
+      drawStars(band.querySelector('.cb-lights__stars'), o);
+    }
+    var wlTop = document.querySelector('.cb-wl--top'), wlBot = document.querySelector('.cb-wl--bottom');
+    if (wlTop){
+      drawRope(wlTop.querySelector('svg'), wlTop.querySelector('.cb-wl__bulbs'),
+        {h: 44, baseY: small ? 14 : 6, amp: small ? 9 : 16, gap: small ? 44 : 64, max: small ? 13 : 25, drop: small ? 7 : 5, size: small ? 9 : 10, wire: 'url(#cb-wire-g)'});
+      drawStars(wlTop.querySelector('.cb-wl__stars'), {baseY: 6, amp: small ? 11 : 16});
+    }
+    if (wlBot){
+      drawRope(wlBot.querySelector('svg'), wlBot.querySelector('.cb-wl__bulbs'),
+        {h: 44, baseY: small ? 14 : 4, amp: small ? 8 : 9, gap: small ? 46 : 56, max: small ? 13 : 22, drop: small ? 7 : 5, size: small ? 9 : 8, wire: 'url(#cb-wire-f)'});
+    }
+    var foot = document.querySelector('.cb-foot');
+    if (foot){
+      drawRope(foot.querySelector('.cb-foot__wire'), foot.querySelector('.cb-foot__bulbs'),
+        {h: foot.clientHeight || 40, baseY: 4, amp: 9, gap: 58, max: 22, drop: 5, size: 8, wire: 'url(#cb-wire-f)'});
+    }
+  }
+  build();
+  var rt;
+  window.addEventListener('resize', function(){ clearTimeout(rt); rt = setTimeout(build, 180); });
+
+  sparks(document.querySelector('.cb-band__sparks'));
+  confetti(document.querySelector('.cb-confetti'));
+  Array.prototype.forEach.call(document.querySelectorAll('.cb-fw'), firework);
+
+  /* ---------- ٦) الصفحة تفتح من فوق، مش بتنزل لوحدها ---------- */
+  (function(){
+    try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; } catch (e) {}
+
+    /* app.js بيعمل focus على خانة اسم الزائر في «المساعد الذكي» بعد ٤٠٠ مللي،
+       والـfocus العادي بينزّل الصفحة لحد الخانة. نخليه focus من غير scroll. */
+    var nameBox = document.getElementById('ai-name');
+    if (nameBox){
+      var nativeFocus = HTMLElement.prototype.focus;
+      nameBox.focus = function (opts){
+        var o = (opts && typeof opts === 'object') ? opts : {};
+        if (o.preventScroll === undefined) o.preventScroll = true;
+        try { return nativeFocus.call(this, o); } catch (e) { return nativeFocus.call(this, opts); }
+      };
+    }
+    setTimeout(function(){
+      if (document.activeElement === nameBox){
+        var r = nameBox.getBoundingClientRect();
+        if (r.bottom < 0 || r.top > (window.innerHeight || 0)) { try { nameBox.blur(); } catch (e) {} }
+      }
+    }, 1200);
+
+    var moved = false;
+    ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(function (ev){
+      window.addEventListener(ev, function(){ moved = true; }, { passive: true, once: true });
+    });
+    function keepTop(){
+      if (moved) return;
+      var h = location.hash;
+      if (h && h.length > 1) return;
+      if (window.pageYOffset > 0) window.scrollTo(0, 0);
+    }
+    window.addEventListener('load', function(){
+      keepTop();
+      setTimeout(keepTop, 250);
+      setTimeout(keepTop, 700);
+      setTimeout(keepTop, 1400);
+    });
+    document.addEventListener('DOMContentLoaded', function(){ setTimeout(keepTop, 120); });
+  })();
+})();
+</script>
+
+<script>
+(function(){
+  var ITEMS=[
+    {id:'1PBDqZq_9xo',ar:'افتح كتابك',en:'Open Your Book',fr:'Ouvre ton livre',de:'\u00d6ffne dein Buch',es:'Abre tu libro',kind:'song'},
+    {id:'HagLou3MoxE',ar:'المكتبة مش رفوف وبس',en:'More Than Shelves',fr:'Plus que des \u00e9tag\u00e8res',de:'Mehr als Regale',es:'M\u00e1s que estanter\u00edas',kind:'song'},
+    {id:'VasicFgnBwQ',ar:'مكة مدرستنا',en:'Makkah, Our School',fr:'La Mecque, notre \u00e9cole',de:'Mekka, unsere Schule',es:'La Meca, nuestra escuela',kind:'song'}
+  ];
+  var L={
+    ar:{t:'إنتاج المكتبة',s:'أغاني وكليبات من إنتاج مكتبتنا',c:'شوف الكل',h:'إنتاج المكتبة',sub:'أغاني وكليبات من إنتاج المكتبة',all:'شوف الكل',song:'أغنية',film:'فيلم قصير',play:'تشغيل',nav:'إنتاج المكتبة'},
+    en:{t:'Library Productions',s:'Songs and clips made by our library',c:'See all',h:'Library Productions',sub:'Songs and clips produced by the library',all:'See all',song:'Song',film:'Short film',play:'Play',nav:'Library Productions'},
+    fr:{t:'Productions de la bibliothèque',s:'Chansons et clips r\u00e9alis\u00e9s par notre bibliothèque',c:'Voir tout',h:'Productions de la bibliothèque',sub:'Chansons et clips produits par la bibliothèque',all:'Voir tout',song:'Chanson',film:'Court m\u00e9trage',play:'Lire',nav:'Productions de la bibliothèque'},
+    de:{t:'Produktionen der Bibliothek',s:'Lieder und Clips aus unserer Bibliothek',c:'Alle ansehen',h:'Produktionen der Bibliothek',sub:'Lieder und Clips der Bibliothek',all:'Alle ansehen',song:'Lied',film:'Kurzfilm',play:'Abspielen',nav:'Produktionen der Bibliothek'},
+    es:{t:'Producciones de la biblioteca',s:'Canciones y v\u00eddeos creados por nuestra biblioteca',c:'Ver todo',h:'Producciones de la biblioteca',sub:'Canciones y v\u00eddeos de la biblioteca',all:'Ver todo',song:'Canci\u00f3n',film:'Cortometraje',play:'Reproducir',nav:'Producciones de la biblioteca'}
+  };
+  function lang(){ try{ var v=sessionStorage.getItem('mols.lang'); if(v&&L[v]) return v; }catch(e){} var d=(document.documentElement.getAttribute('lang')||'ar').slice(0,2); return L[d]?d:'ar'; }
+  function esc(t){ return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+  function card(it,t){
+    var title=it[lang()]||it.ar;
+    return '<article class="prod-card">'+
+      '<button class="prod-thumb" type="button" data-play="'+it.id+'" aria-label="'+esc(t.play)+' — '+esc(title)+'">'+
+        '<img src="https://i.ytimg.com/vi/'+it.id+'/hqdefault.jpg" alt="'+esc(title)+'" loading="lazy" width="480" height="360">'+
+        '<span class="prod-play"><i></i></span>'+
+      '</button>'+
+      '<div class="prod-body"><span class="prod-title">'+esc(title)+'</span><span class="prod-kind">'+esc(t[it.kind]||'')+'</span></div>'+
+    '</article>';
+  }
+  function apply(){
+    var t=L[lang()];
+    document.querySelectorAll('[data-pb]').forEach(function(el){ var k=el.getAttribute('data-pb'); if(t[k]) el.textContent=t[k]; });
+    var nav=document.querySelector('[data-nav-prod]'); if(nav&&t.nav) nav.textContent=t.nav;
+    var g=document.getElementById('prod-home-grid'); if(g) g.innerHTML=ITEMS.map(function(it){return card(it,t);}).join('');
+  }
+  document.addEventListener('click',function(e){
+    var b=e.target.closest?e.target.closest('[data-play]'):null;
+    if(!b) return;
+    var id=b.getAttribute('data-play');
+    var box=document.createElement('div');
+    box.innerHTML='<iframe class="prod-frame" src="https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&playsinline=1&rel=0&modestbranding=1" title="video" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe>';
+    b.parentNode.replaceChild(box.firstChild,b);
+  });
+  document.addEventListener('mols:lang',apply);
+  new MutationObserver(apply).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',apply); else apply();
+})();
+</script>
 </body>
 </html>
