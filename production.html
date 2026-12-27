@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
+<base href="https://selim306306.github.io/mols/">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
 <title>إنتاج المكتبة — مكتبة مدرسة مكة المكرمة</title>
-<base href="https://selim306306.github.io/mols/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="assets/fonts/fonts.css?v=1" rel="stylesheet">
@@ -46,6 +46,16 @@
 @media(min-width:900px){.hdr-c__navprod{margin-inline-end:6px}}
 </style>
 
+
+<style id="mp-css">
+.mp-wrap{position:relative;width:100%}
+.mp-wrap .prod-frame{width:100%;aspect-ratio:16/9;border:0;display:block;background:#000}
+.mp-close{position:absolute;top:8px;inset-inline-end:8px;z-index:3;width:34px;height:34px;border:0;border-radius:50%;
+  background:rgba(8,18,40,.82);color:#fff;font:700 18px/1 system-ui;cursor:pointer;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 4px 12px rgba(0,0,0,.4)}
+.mp-close:hover{background:rgba(8,18,40,.95)}
+.mp-close:focus-visible{outline:3px solid #f3d77f;outline-offset:2px}
+</style>
 </head>
 <body class="home">
 <header class="hdr-c" dir="rtl" id="top">
@@ -66,7 +76,7 @@
 
   <nav class="hdr-c__nav" aria-label="القائمة الرئيسية">
     <ul>
-      <li class="hdr-c__navprod"><a href="https://selim306306.github.io/mols-preview/production.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.4l6 3.6-6 3.6z" fill="currentColor" stroke="none"/></svg><span data-nav-prod>إنتاج المكتبة</span></a></li>
+      <li class="hdr-c__navprod"><a href="production.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.4l6 3.6-6 3.6z" fill="currentColor" stroke="none"/></svg><span data-nav-prod>إنتاج المكتبة</span></a></li>
       <li class="hdr-c__home"><a href="index.html">الرئيسية</a></li>
       <li><a href="index.html#catalog">الفهرس</a></li>
       <li><a href="index.html#ai">المساعد الذكي</a></li>
@@ -96,7 +106,7 @@
 </main>
 
 <script src="site/school.config.js"></script>
-<script src="assets/i18n.js?v=55"></script>
+<script src="assets/i18n.js?v=57"></script>
 
 <script>
 (function(){
@@ -148,5 +158,112 @@
 })();
 </script>
 
+<script>(function(){var t=document.querySelector(".hdr-c__date");if(t){var d=new Date(),p=function(n){return(n<10?"0":"")+n};t.setAttribute("datetime",d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate()));try{t.textContent=new Intl.DateTimeFormat("ar-EG-u-nu-latn",{weekday:"long",day:"numeric",month:"long",year:"numeric"}).format(d)}catch(e){}}var h=document.getElementById("hdr-school"),c=window.SCHOOL_CONFIG;if(h&&c&&c.school&&c.school.name)h.textContent="مكتبة "+c.school.name;})();</script>
+
+<script id="mp-guard">
+/* مشغل واحد بس: أي كليب جديد بيوقف اللي قبله، والموسيقى بتقف وترجع معاه */
+(function(){
+  "use strict";
+  var recs = [];          /* [{wrap, orig}] */
+  var musicWasOn = false;
+
+  function musicBtn(){ return document.getElementById('xmMusic'); }
+  function musicOn(){ var b=musicBtn(); return !!(b && b.getAttribute('aria-pressed')==='true'); }
+  function pauseMusic(){
+    var b=musicBtn(); if(!b) return;
+    if(musicOn()){ musicWasOn=true; b.click(); }
+  }
+  function resumeMusic(){
+    var b=musicBtn(); if(!b){ musicWasOn=false; return; }
+    if(musicWasOn){ musicWasOn=false; if(!musicOn()) b.click(); }
+  }
+
+  function stopAll(){
+    for(var i=recs.length-1;i>=0;i--){
+      var r=recs[i];
+      try{
+        if(r.wrap && r.wrap.parentNode){
+          if(r.orig && r.orig.parentNode===null){ r.wrap.parentNode.replaceChild(r.orig, r.wrap); }
+          else { r.wrap.parentNode.removeChild(r.wrap); }
+        }
+      }catch(e){}
+    }
+    recs = [];
+    /* شبكة أمان: أي إطار فيديو تاني في الصفحة يتشال */
+    document.querySelectorAll('iframe.prod-frame').forEach(function(f){
+      var w=f.closest('.mp-wrap');
+      if(w){ if(w.parentNode) w.parentNode.removeChild(w); }
+      else if(f.parentNode){ f.parentNode.removeChild(f); }
+    });
+  }
+
+  function build(id){
+    var wrap=document.createElement('div');
+    wrap.className='mp-wrap';
+    var f=document.createElement('iframe');
+    f.className='prod-frame';
+    f.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&playsinline=1&rel=0&modestbranding=1';
+    f.title='video';
+    f.setAttribute('allow','accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen');
+    f.setAttribute('allowfullscreen','');
+    f.setAttribute('loading','lazy');
+    var x=document.createElement('button');
+    x.type='button'; x.className='mp-close'; x.setAttribute('data-mp-close','');
+    x.setAttribute('aria-label','إغلاق الفيديو وإيقافه');
+    x.innerHTML='&times;';
+    wrap.appendChild(f); wrap.appendChild(x);
+    return wrap;
+  }
+
+  document.addEventListener('click', function(e){
+    var t=e.target;
+    if(!t || !t.closest) return;
+
+    /* قفل الفيديو */
+    if(t.closest('[data-mp-close]')){
+      e.preventDefault(); e.stopPropagation();
+      stopAll(); resumeMusic(); return;
+    }
+    /* فتح تعريف منير أو أي نافذة: نوقف الصوت */
+    if(t.closest('.hh-king')){
+      stopAll(); pauseMusic(); return;
+    }
+    /* تشغيل كليب */
+    var b=t.closest('[data-play]');
+    if(!b) return;
+    e.preventDefault(); e.stopPropagation();
+    var id=b.getAttribute('data-play');
+    if(!id) return;
+    var wasSame = recs.length===1 && recs[0].orig===b;
+    stopAll();
+    if(wasSame){ resumeMusic(); return; }   /* نفس الكليب: يتقفل */
+    pauseMusic();
+    var wrap=build(id);
+    var orig=b;
+    if(b.parentNode){ b.parentNode.replaceChild(wrap, b); }
+    recs.push({wrap:wrap, orig:orig});
+  }, true);
+
+  /* لو الصفحة اتخفت أو الزائر سابها: مفيش صوت يفضل شغال */
+  document.addEventListener('visibilitychange', function(){
+    if(document.hidden){ stopAll(); pauseMusic(); }
+  });
+  window.addEventListener('pagehide', function(){ stopAll(); pauseMusic(); });
+  window.addEventListener('beforeunload', function(){ stopAll(); pauseMusic(); });
+
+  /* شبكة أمان: لو اتكوّن أكتر من إطار فيديو بأي طريقة، نسيب واحد بس */
+  if(window.MutationObserver){
+    new MutationObserver(function(){
+      var fs=document.querySelectorAll('iframe.prod-frame');
+      if(fs.length<=1) return;
+      var keep=recs.length? recs[recs.length-1].wrap : null;
+      for(var i=0;i<fs.length;i++){
+        var w=fs[i].closest('.mp-wrap');
+        if(w && w!==keep && w.parentNode) w.parentNode.removeChild(w);
+      }
+    }).observe(document.documentElement,{childList:true,subtree:true});
+  }
+})();
+</script>
 </body>
 </html>
