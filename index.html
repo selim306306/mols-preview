@@ -188,7 +188,13 @@ html.wl-open,html.wl-open body{overflow:hidden!important}
 @media(prefers-reduced-motion:reduce){.phb__glow,.phb__cta svg{animation:none}}
 @media(max-width:420px){.phb{padding:10px 12px;gap:9px}.phb__ico{width:34px;height:34px}.phb__ico svg{width:19px;height:19px}.phb__t{font-size:15.5px}.phb__s{font-size:11.5px}.phb__cta{font-size:12px;padding:7px 10px}}
 /* ===== قسم إنتاج المكتبة ===== */
-.prod-home{padding:18px 0 6px;background:linear-gradient(180deg,#fbf9f3 0%,#f4efe2 100%)}
+.prod-home{padding:18px 0 10px;background:linear-gradient(180deg,#fbf9f3 0%,#f4efe2 100%)}
+/* صف أفقي: الكروت جنب بعض (سكرول ناعم على الموبايل) */
+#prod-home-grid{display:flex;flex-wrap:nowrap;gap:12px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding:2px 0 8px;scrollbar-width:none}
+#prod-home-grid::-webkit-scrollbar{height:0}
+#prod-home-grid .prod-card{flex:0 0 78%;max-width:78%;scroll-snap-align:start}
+@media(min-width:600px){#prod-home-grid .prod-card{flex:0 0 47%;max-width:47%}}
+@media(min-width:980px){#prod-home-grid{display:grid;grid-template-columns:repeat(3,1fr);overflow:visible;gap:16px}#prod-home-grid .prod-card{flex:auto;max-width:none}}
 .prod-home-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 2px}
 .prod-home-h{margin:0;font-size:20px;font-weight:900;color:#0c112d;flex:1;min-width:0}
 .prod-more{display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:800;color:#0b2559;text-decoration:none;background:rgba(243,215,127,.35);padding:6px 10px;border-radius:999px;white-space:nowrap;flex:0 0 auto}
