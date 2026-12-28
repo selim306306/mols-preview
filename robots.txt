@@ -1,2 +1,6 @@
 User-agent: *
-Disallow: /
+Allow: /
+Disallow: /admin.html
+Disallow: /admin/
+
+Sitemap: https://selim306306.github.io/mols/sitemap.xml
