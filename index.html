@@ -1308,7 +1308,12 @@ html.wl-open,html.wl-open body{overflow:hidden!important}
   function musicOn(){ var b=musicBtn(); return !!(b && b.getAttribute('aria-pressed')==='true'); }
   function pauseMusic(){
     var b=musicBtn(); if(!b) return;
-    if(musicOn()){ musicWasOn=true; b.click(); }
+    if(musicOn()){
+      musicWasOn=true; b.click();
+      /* الزرار بيحفظ «مقفولة» في localStorage — بنرجّع التفضيل مفتوح
+         عشان الموسيقى ما تفضلش مقفولة بعد ما الزائر يتنقل لصفحة تانية */
+      try{ localStorage.setItem('xmasMusicOnV2','1'); }catch(e){}
+    }
   }
   function resumeMusic(){
     var b=musicBtn(); if(!b){ musicWasOn=false; return; }
@@ -1382,11 +1387,51 @@ html.wl-open,html.wl-open body{overflow:hidden!important}
   }, true);
 
   /* لو الصفحة اتخفت أو الزائر سابها: مفيش صوت يفضل شغال */
+  /* الفيديو بس هو اللي بيقف لو الزائر ساب الصفحة أو خفاها.
+     الموسيقى سايبينها للموقع نفسه: ما بنلمسهاش وقت التنقل عشان ما تقفش،
+     وبنحفظ مكانها بدل ما ترجع من الأول. */
   document.addEventListener('visibilitychange', function(){
-    if(document.hidden){ stopAll(); pauseMusic(); }
+    if(document.hidden){ stopAll(); saveMusicPos(); }
   });
-  window.addEventListener('pagehide', function(){ stopAll(); pauseMusic(); });
-  window.addEventListener('beforeunload', function(){ stopAll(); pauseMusic(); });
+  window.addEventListener('pagehide', function(){ stopAll(); saveMusicPos(); });
+  window.addEventListener('beforeunload', function(){ stopAll(); saveMusicPos(); });
+
+  /* ===== حفظ مكان الموسيقى بين الصفحات ===== */
+  var AUDIOS = window.__molsAudios || (window.__molsAudios = []);
+  (function(){
+    try{
+      var P = window.HTMLMediaElement && HTMLMediaElement.prototype;
+      if(!P || P.__molsPatched) return;
+      P.__molsPatched = true;
+      var origPlay = P.play;
+      P.play = function(){
+        try{ if(AUDIOS.indexOf(this) === -1) AUDIOS.push(this); }catch(e){}
+        try{
+          var raw = sessionStorage.getItem('mols.musicPos');
+          if(raw && this.currentTime < 2){
+            var o = JSON.parse(raw);
+            if(o && o.src && o.t > 3){
+              var cur = (this.currentSrc || this.src || '').split('?')[0];
+              var old = String(o.src).split('?')[0];
+              if(cur && old && (cur === old || cur.slice(-40) === old.slice(-40))) this.currentTime = o.t;
+            }
+          }
+        }catch(e){}
+        return origPlay.apply(this, arguments);
+      };
+    }catch(e){}
+  })();
+  function saveMusicPos(){
+    try{
+      for(var i=AUDIOS.length-1;i>=0;i--){
+        var a=AUDIOS[i];
+        if(a && !a.paused && a.currentTime > 3){
+          sessionStorage.setItem('mols.musicPos', JSON.stringify({src:(a.currentSrc||a.src||'').split('?')[0], t:Math.round(a.currentTime)}));
+          return;
+        }
+      }
+    }catch(e){}
+  }
 
   /* شبكة أمان: لو اتكوّن أكتر من إطار فيديو بأي طريقة، نسيب واحد بس */
   if(window.MutationObserver){
