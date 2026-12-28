@@ -219,9 +219,10 @@ html.wl-open,html.wl-open body{overflow:hidden!important}
 .mm-modal{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:18px}
 .mm-modal[hidden]{display:none}
 .mm-modal__scrim{position:absolute;inset:0;background:rgba(6,16,38,.72);backdrop-filter:blur(3px)}
-.mm-modal__panel{position:relative;z-index:1;display:flex;gap:22px;width:min(780px,100%);max-height:88vh;overflow:auto;
-  background:#fff;border-radius:20px;box-shadow:0 30px 80px rgba(0,0,0,.45);padding:22px;
+.mm-modal__panel{position:relative;z-index:1;display:flex;width:min(780px,100%);max-height:88vh;overflow:hidden;
+  background:#fff;border-radius:20px;box-shadow:0 30px 80px rgba(0,0,0,.45);
   font-family:"Cairo",system-ui,-apple-system,"Segoe UI",sans-serif;color:#12233f}
+.mm-modal__scroll{display:flex;gap:22px;padding:22px;overflow:auto;width:100%;max-height:88vh;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 .mm-modal__x{position:absolute;top:10px;inset-inline-end:10px;z-index:2;width:40px;height:40px;border:0;border-radius:50%;
   background:#0b1e46;color:#fff;font:700 22px/1 system-ui;cursor:pointer;display:flex;align-items:center;justify-content:center}
 .mm-modal__x:hover{background:#16295a}
@@ -243,7 +244,8 @@ html.wl-open,html.wl-open body{overflow:hidden!important}
 .mm-modal__src a{color:#0b4bd8;text-decoration:none;border-bottom:1px solid rgba(11,75,216,.3)}
 @media(max-width:719px){
   .mm-modal{padding:0;align-items:flex-end}
-  .mm-modal__panel{flex-direction:column;gap:14px;width:100%;max-height:92vh;border-radius:20px 20px 0 0;padding:16px 16px 22px}
+  .mm-modal__panel{width:100%;max-height:92vh;border-radius:20px 20px 0 0}
+  .mm-modal__scroll{flex-direction:column;gap:14px;padding:16px 16px 22px;max-height:92vh}
   .mm-modal__media{flex:none;width:100%}
   .mm-modal__media img{width:100%;max-height:230px;object-fit:cover;object-position:top center;border-radius:14px}
   .mm-modal__name{font-size:22px}
@@ -1207,6 +1209,7 @@ html.wl-open,html.wl-open body{overflow:hidden!important}
   <div class="mm-modal__scrim" data-mm-close></div>
   <div class="mm-modal__panel">
     <button class="mm-modal__x" type="button" data-mm-close aria-label="إغلاق">&times;</button>
+    <div class="mm-modal__scroll">
     <div class="mm-modal__media">
       <img src="assets/img/hero-mounir.webp" alt="محمد منير" width="1200" height="1200" loading="lazy" decoding="async">
     </div>
@@ -1223,6 +1226,7 @@ html.wl-open,html.wl-open body{overflow:hidden!important}
       <ul class="mm-modal__works" data-mm-list></ul>
       <p class="mm-modal__src"></p>
     </div>
+  </div>
   </div>
 </div>
 <script>
